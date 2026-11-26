@@ -1,0 +1,16 @@
+{
+  "name": "Recull diari de mems",
+  "short_name": "Mems",
+  "description": "El millor de cada dia de Cuánta Razón, Cuánto Cabrón, Visto en las Redes, MemeDeportes i Moltbook",
+  "lang": "ca",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0e0f13",
+  "theme_color": "#0e0f13",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
