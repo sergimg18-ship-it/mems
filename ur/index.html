@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14275c">
+<title>Joc Reial d'Ur</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: un objecte reial de fa 4.500 anys, tranquil i preciós, a punt per jugar.
+   IDEA: el tauler de petxina i lapislàtzuli del British Museum, posat dret al mòbil.
+   PICTURE: el tauler mateix, gran, amb rosetes de vuit pètals i fitxes de pedra.
+   COLOUR and TYPE: lapislàtzuli profund, petxina, cornalina i or; Marcellus + Figtree.
+   LAYOUT: títol petit, tauler al centre, daus i botó a sota; tot en una pantalla. */
+:root{color-scheme:light dark;--bg:light-dark(#1d3a86,#0d1a3f);--bg2:light-dark(#14275c,#081128);--ink:#f4ecda;--mut:light-dark(#c9d3ef,#9eabd0);--shell:#efe4cb;--shell2:#d9c9a3;--red:#b8412c;--gold:#e0b04a;--p0:#f7f1e3;--p1:#23201d;--hi:#ffd45a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 80% at 50% 0%,var(--bg),var(--bg2));color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+h1,h2{font-family:Marcellus,Georgia,serif;font-weight:400;margin:0;line-height:1.05;text-wrap:balance}
+button,select{font:inherit;color:inherit}
+button:focus-visible,select:focus-visible,.cell:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:520px;margin:0 auto;padding:8px 14px;display:flex;flex-direction:column;gap:8px;height:100vh;height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.top h1{font-size:26px}
+.tb{display:flex;gap:6px}
+.mode{display:flex;gap:6px;align-items:center}
+.mode select,.lnk{appearance:none;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:0 10px;min-height:40px;font-size:16px;cursor:pointer}
+.mode select option{color:#111}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;color:var(--mut);flex-wrap:wrap}
+.scores{display:flex;gap:2px;margin-left:auto}.who{padding:6px 8px}.mode select{padding:0 7px;font-size:15px;flex:none}.who{padding:6px 6px;gap:5px}.bar{flex-wrap:nowrap}
+.who{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;transition:background .3s}
+.who.on{background:rgba(224,176,74,.22);color:var(--ink)}
+.chip{width:16px;height:16px;border-radius:50%;flex:none;box-shadow:inset 0 -2px 0 rgba(0,0,0,.25)}
+.c0{background:var(--p0)}.c1{background:var(--p1);border:1px solid #777}
+</style>
+<div class="wrap">
+<header class="top">
+<h1>Joc Reial d'Ur</h1>
+<div class="tb"><button class="lnk" id="newg">Nova</button><button class="lnk" id="rulesb" aria-label="Com es juga">Regles</button></div>
+</header>
+<div class="bar">
+<div class="mode">
+<select id="mode" aria-label="Mode de joc"><option value="ai">Contra la IA</option><option value="pvp">Dos jugadors</option></select>
+<select id="lvl" aria-label="Nivell de la IA"><option value="0">Fàcil</option><option value="1" selected>Normal</option><option value="2">Difícil</option></select>
+</div>
+<div class="scores"><div class="who" id="who1"><span class="chip c1"></span><span id="n1">IA</span> <b id="s1">0</b></div><div class="who" id="who0"><span class="chip c0"></span><span id="n0">Tu</span> <b id="s0">0</b></div></div>
+</div>
+
+<style>
+.bwrap{flex:1 1 auto;min-height:0;display:grid;place-items:center}
+.board{--s:48px;position:relative;display:grid;grid-template-columns:repeat(3,var(--s));grid-template-rows:repeat(8,var(--s));gap:4px;padding:6px;background:linear-gradient(160deg,#2a1d12,#140d07);border-radius:12px;box-shadow:0 14px 30px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08)}
+.cell{position:relative;border:0;padding:0;border-radius:6px;background:var(--shell);box-shadow:inset 0 -3px 0 var(--shell2),inset 0 0 0 1px rgba(0,0,0,.15);display:grid;place-items:center;cursor:default;overflow:hidden}
+.cell svg.pat{position:absolute;inset:8%;width:84%;height:84%}
+.cell.gap{background:transparent;box-shadow:none;overflow:visible}
+.cell.can{cursor:pointer}
+.cell.tgt::after{content:"";position:absolute;inset:3px;border:3px dashed var(--hi);border-radius:5px;animation:pulse 1s ease-in-out infinite alternate}
+@keyframes pulse{from{opacity:.45}to{opacity:1}}
+.pc{position:relative;z-index:2;width:72%;aspect-ratio:1;border-radius:50%;transition:transform .2s}
+.pc.p0{background:radial-gradient(circle at 35% 30%,#fff,var(--p0) 45%,#cfc3a6);box-shadow:0 3px 5px rgba(0,0,0,.45)}
+.pc.p1{background:radial-gradient(circle at 35% 30%,#6a625a,var(--p1) 50%,#000);box-shadow:0 3px 5px rgba(0,0,0,.55)}
+.pc::after{content:"";position:absolute;inset:30%;border-radius:50%;background:radial-gradient(circle,currentColor 0 22%,transparent 24%),conic-gradient(from 0deg,transparent 0 10%,currentColor 0 15%,transparent 0 35%,currentColor 0 40%,transparent 0 60%,currentColor 0 65%,transparent 0 85%,currentColor 0 90%,transparent 0);opacity:.35}
+.pc.p0{color:#7a5a28}.pc.p1{color:#e0b04a}
+.can .pc{outline:3px solid var(--hi);outline-offset:1px;animation:bob .8s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-3px)}}
+.pile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:100%;height:100%;overflow:hidden;border-radius:8px;font-size:11px;line-height:1.1;color:var(--mut);border:1px dashed rgba(255,255,255,.18);background:rgba(255,255,255,.04)}
+.pile .stk{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;max-width:90%}
+.pile .stk i{width:7px;height:7px;border-radius:50%;display:block}
+.pile b{font-size:16px;color:var(--ink);font-weight:700}
+.board.sm .pile span,.board.sm .pile .stk{display:none}
+.pile.can{border:2px solid var(--hi);background:rgba(255,212,90,.14);cursor:pointer;color:var(--ink)}
+.pile.tgt{border:2px dashed var(--hi)}
+</style>
+<div class="bwrap" id="bwrap"><div class="board" id="board" role="grid" aria-label="Tauler"></div></div>
+
+<style>
+.ctl{display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap}
+.dice{display:flex;gap:8px;align-items:center}
+.dice svg{width:40px;height:36px;transition:transform .25s}
+.dice.roll svg{animation:shake .35s ease-in-out}
+@keyframes shake{25%{transform:rotate(-18deg) translateY(-6px)}75%{transform:rotate(14deg) translateY(-3px)}}
+.sum{font-family:Marcellus,serif;font-size:34px;min-width:1ch;text-align:center;color:var(--gold)}
+.go{min-height:52px;padding:0 26px;border-radius:14px;border:0;background:linear-gradient(180deg,#f0c463,#c9922b);color:#2a1a06;font-weight:700;font-size:17px;box-shadow:0 4px 0 #8a5f17;cursor:pointer}
+.go:active{transform:translateY(2px);box-shadow:0 2px 0 #8a5f17}
+.go:disabled{filter:grayscale(.7) brightness(.75);cursor:default}
+.msg{margin:0;min-height:2.6em;text-align:center;font-size:14px;line-height:1.3;color:var(--ink)}
+.ctl{flex:none;flex-wrap:nowrap;gap:8px}.dice{gap:4px}.dice svg{width:30px;height:28px}.go{padding:0 16px;white-space:nowrap}.sum{font-size:28px}
+</style>
+<p class="msg" id="msg" aria-live="polite"></p>
+<div class="ctl">
+<div class="dice" id="dice" aria-live="polite"></div>
+<div class="sum" id="sum">–</div>
+<button class="go" id="roll">Tira els daus</button>
+</div>
+</div>
+
+<style>
+.dlg{position:fixed;inset:0;display:none;place-items:center;background:rgba(5,10,30,.7);z-index:10;padding:20px}
+.dlg.on{display:grid}
+.card{background:var(--shell);color:#2a2116;border-radius:16px;padding:22px;max-width:440px;width:100%;max-height:85svh;overflow:auto;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.card h2{font-size:30px;margin-bottom:8px;color:#14275c}
+.card ul{padding-left:1.1em;margin:8px 0}.card li{margin:4px 0}
+.card .go{margin-top:12px;width:100%}
+</style>
+<div class="dlg" id="rules"><div class="card">
+<h2>Com es juga</h2>
+<ul>
+<li>Cada jugador té <b>7 fitxes</b>. Guanya qui les fa sortir totes primer.</li>
+<li>Es tiren <b>4 daus tetraèdrics</b>; cada punta marcada val 1, així que la tirada va de 0 a 4.</li>
+<li>Les fitxes entren pel teu carril, pugen 4 caselles, baixen per les 8 del mig (compartides) i acaben pujant 2 caselles més pel teu carril. Per sortir cal la tirada <b>exacta</b>.</li>
+<li>Si caus sobre una fitxa rival al carril del mig, la <b>captures</b> i torna a l'inici.</li>
+<li>Caure en una <b>roseta</b> et dona una tirada extra. La roseta del mig és <b>segura</b>: no s'hi pot capturar.</li>
+<li>No pots caure sobre una fitxa teva. Si no pots moure, perds el torn.</li>
+</ul>
+<p style="font-size:14px;margin:6px 0 0">Regles de la reconstrucció d'Irving Finkel (British Museum).</p>
+<button class="go" id="rclose">Entesos</button>
+</div></div>
+<div class="dlg" id="win"><div class="card" style="text-align:center">
+<h2 id="wt">Has guanyat!</h2><p id="wp"></p>
+<button class="go" id="again">Torna a jugar</button>
+</div></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const ROS=new Set([4,8,14]), P=[1/16,4/16,6/16,4/16,1/16];
+// Graella vertical: 8 files x 3 columnes. Col 2 = carril jugador 0 (blanc), col 0 = jugador 1 (negre), col 1 = centre.
+const cellOf=(p,pos)=>{const side=p===0?2:0;
+  if(pos>=1&&pos<=4)return[4-pos,side];
+  if(pos>=5&&pos<=12)return[pos-5,1];
+  if(pos===13||pos===14)return[20-pos,side];
+  if(pos===0)return[4,side];return[5,side]};
+let S,mode='ai',lvl=1,score=[0,0],busy=false,sel=null;
+try{const st=JSON.parse(localStorage.getItem('ur-cfg')||'{}');if(st.mode)mode=st.mode;if(st.lvl!=null)lvl=+st.lvl;if(st.score)score=st.score}catch(e){}
+const save=()=>{try{localStorage.setItem('ur-cfg',JSON.stringify({mode,lvl,score}))}catch(e){}};
+$('mode').value=mode;$('lvl').value=lvl;
+
+const rosette=`<svg class="pat" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#1f3f8f"/>${[0,45,90,135,180,225,270,315].map(a=>`<ellipse cx="20" cy="9" rx="4.2" ry="8" fill="#e8dcc0" stroke="#b8412c" stroke-width="1" transform="rotate(${a} 20 20)"/>`).join('')}<circle cx="20" cy="20" r="5" fill="#b8412c"/><circle cx="20" cy="20" r="2" fill="#e0b04a"/></svg>`;
+const eyes=`<svg class="pat" viewBox="0 0 40 40"><rect x="2" y="2" width="36" height="36" rx="4" fill="#1f3f8f"/>${[[11,11],[29,11],[11,29],[29,29],[20,20]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5.2" fill="#efe4cb"/><circle cx="${x}" cy="${y}" r="2.4" fill="#23201d"/>`).join('')}</svg>`;
+const dots=`<svg class="pat" viewBox="0 0 40 40"><rect x="5" y="5" width="30" height="30" rx="3" fill="none" stroke="#1f3f8f" stroke-width="2"/>${[[13,13],[27,13],[13,27],[27,27]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="#b8412c"/>`).join('')}<circle cx="20" cy="20" r="3" fill="#1f3f8f"/></svg>`;
+const zig=`<svg class="pat" viewBox="0 0 40 40"><path d="M4 12 L12 4 L20 12 L28 4 L36 12 M4 24 L12 16 L20 24 L28 16 L36 24 M4 36 L12 28 L20 36 L28 28 L36 36" fill="none" stroke="#1f3f8f" stroke-width="3"/></svg>`;
+const patFor=(r,c)=>{const key=r+','+c;
+  if(['0,0','0,2','3,1','6,0','6,2'].includes(key))return rosette;
+  if(c===1&&r===7)return zig;
+  if((r+c)%3===0)return eyes;return dots};
+
+function fresh(){return{pos:[Array(7).fill(0),Array(7).fill(0)],turn:0,roll:null,dice:[],moves:[],over:false}}
+function legal(st,p,r){if(!r)return[];const o=1-p,out=[],seen=new Set();
+  st.pos[p].forEach((f,i)=>{if(f===15)return;const t=f+r;if(t>15||seen.has(f))return;
+    if(t<15&&st.pos[p].includes(t))return;
+    let cap=-1;if(t>=5&&t<=12){cap=st.pos[o].indexOf(t);if(cap>=0&&t===8)return}
+    seen.add(f);out.push({i,from:f,to:t,cap})});return out}
+function apply(st,p,m){const n={pos:[st.pos[0].slice(),st.pos[1].slice()]};n.pos[p][m.i]=m.to;if(m.cap>=0)n.pos[1-p][m.cap]=0;return n}
+function risk(st,p,pos){if(pos<5||pos>12||pos===8)return 0;let pr=0;for(const q of st.pos[1-p]){const d=pos-q;if(d>=1&&d<=4&&(q>=5||pos-d<5&&q>=1||q===0&&pos<=4))pr+=P[d]}
+  return Math.min(pr,1)*pos}
+function ev(st,p){let v=0;for(const s of[p,1-p]){let t=0;for(const x of st.pos[s]){t+=x+(x===15?5:0)+(x===8?2:0)-0.8*risk(st,s,x)}v+=s===p?t:-t}return v}
+function choose(st,p,ms){
+  if(lvl===0)return Math.random()<.6?ms[Math.floor(Math.random()*ms.length)]:best1(st,p,ms);
+  if(lvl===1)return best1(st,p,ms);
+  let bm=ms[0],bv=-1e9;for(const m of ms){const n=apply(st,p,m);let v;
+    if(ROS.has(m.to))v=ev(n,p)+3;
+    else{v=0;for(let r=0;r<=4;r++){const om=legal(n,1-p,r);let w=ev(n,p);
+      if(om.length){w=1e9;for(const x of om){const n2=apply(n,1-p,x);w=Math.min(w,ev(n2,p)-(ROS.has(x.to)?3:0))}}
+      v+=P[r]*w}}
+    if(v>bv){bv=v;bm=m}}return bm}
+function best1(st,p,ms){let bm=ms[0],bv=-1e9;for(const m of ms){const v=ev(apply(st,p,m),p)+(ROS.has(m.to)?3:0)+(m.cap>=0?2:0);if(v>bv){bv=v;bm=m}}return bm}
+
+const isAI=p=>mode==='ai'&&p===1;
+function names(){$('n0').textContent=mode==='ai'?'Tu':'Blanques';$('n1').textContent=mode==='ai'?'IA':'Negres';$('lvl').style.display=mode==='ai'?'':'none';$('s0').textContent=score[0];$('s1').textContent=score[1]}
+const pname=p=>mode==='ai'?(p===0?'Tu':'La IA'):(p===0?'Blanques':'Negres');
+
+function draw(){const b=$('board');const targets=new Map(),movers=new Map();
+  if(S.moves.length&&!isAI(S.turn))for(const m of S.moves){movers.set(m.from,m);}
+  if(sel){targets.set(sel.to,1)}
+  let h='';
+  for(let r=0;r<8;r++)for(let c=0;c<3;c++){
+    const gap=c!==1&&(r===4||r===5);
+    if(gap){const p=c===2?0:1;const home=r===4;const n=S.pos[p].filter(x=>home?x===0:x===15).length;
+      const can=home&&p===S.turn&&movers.has(0);const tgt=!home&&p===S.turn&&sel&&sel.to===15;
+      h+=`<div class="cell gap"><div class="pile${can?' can':''}${tgt?' tgt':''}" data-p="${p}" data-pos="${home?0:15}" ${can?'tabindex="0" role="button"':''} aria-label="${home?'Fitxes per entrar':'Fitxes sortides'}: ${n}">
+      <span>${home?'Inici':'Fora'}</span><b>${n}</b><div class="stk">${Array(n).fill(`<i class="c${p}"></i>`).join('')}</div></div></div>`;continue}
+    let pc='',can=false,isT=false,pos=-1,own=-1;
+    for(const p of[0,1])S.pos[p].forEach(x=>{if(x>=1&&x<=14){const[rr,cc]=cellOf(p,x);if(rr===r&&cc===c){pc=`<span class="pc p${p}"></span>`;own=p;pos=x}}});
+    if(own===S.turn&&movers.has(pos))can=true;
+    if(sel){const[rr,cc]=cellOf(S.turn,sel.to);if(sel.to<15&&rr===r&&cc===c)isT=true}
+    h+=`<div class="cell${can?' can':''}${isT?' tgt':''}" ${can?`tabindex="0" role="button" data-p="${own}" data-pos="${pos}"`:''}>${patFor(r,c)}${pc}</div>`}
+  b.innerHTML=h;
+  $('who0').classList.toggle('on',S.turn===0&&!S.over);$('who1').classList.toggle('on',S.turn===1&&!S.over);
+  $('roll').disabled=busy||S.roll!==null||S.over||isAI(S.turn);
+  drawDice()}
+function drawDice(){const d=S.dice.length?S.dice:[0,0,0,0];
+  $('dice').innerHTML=d.map(v=>`<svg viewBox="0 0 40 36"><polygon points="20,2 38,34 2,34" fill="#efe4cb" stroke="#8a7a5a" stroke-width="1.5"/><polygon points="20,2 26,13 14,13" fill="${S.dice.length&&v?'#1f3f8f':'#d9c9a3'}"/><line x1="20" y1="2" x2="20" y2="34" stroke="#c4b48f" stroke-width="1"/></svg>`).join('');
+  $('sum').textContent=S.roll===null?'–':S.roll}
+const msg=t=>$('msg').textContent=t;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+
+async function doRoll(){if(busy||S.roll!==null||S.over)return;busy=true;
+  S.dice=[0,0,0,0].map(()=>Math.random()<.5?1:0);S.roll=S.dice.reduce((a,b)=>a+b,0);
+  $('dice').classList.remove('roll');void $('dice').offsetWidth;$('dice').classList.add('roll');
+  S.moves=legal(S,S.turn,S.roll);sel=null;draw();
+  if(!S.moves.length){msg(S.roll===0?`${pname(S.turn)}: un 0, torn perdut.`:`${pname(S.turn)} no pot moure.`);await wait(1100);busy=false;next(false);return}
+  busy=false;
+  if(isAI(S.turn)){msg('La IA pensa…');await wait(650);move(choose(S,S.turn,S.moves))}
+  else{msg(S.moves.length===1?'Toca la fitxa ressaltada.':'Tria quina fitxa vols moure.');draw()}}
+function move(m){const p=S.turn;const n=apply(S,p,m);S.pos=n.pos;sel=null;
+  let t='';if(m.cap>=0)t=`${pname(p)} captura una fitxa! `;if(m.to===15)t+=`${pname(p)} treu una fitxa. `;
+  if(S.pos[p].every(x=>x===15)){S.over=true;S.roll=null;S.moves=[];score[p]++;save();names();draw();
+    $('wt').textContent=mode==='ai'?(p===0?'Has guanyat!':'Guanya la IA'):`Guanyen les ${p===0?'blanques':'negres'}!`;
+    $('wp').textContent=`Marcador: ${pname(0)} ${score[0]} – ${score[1]} ${pname(1)}`;$('win').classList.add('on');return}
+  const extra=ROS.has(m.to);if(extra)t+='Roseta: torna a tirar.';msg(t);next(extra)}
+async function next(extra){S.roll=null;S.moves=[];if(!extra)S.turn=1-S.turn;draw();
+  if(isAI(S.turn)){busy=true;await wait(700);busy=false;doRoll()}
+  else if(!$('msg').textContent||!extra)setTimeout(()=>{if(!S.over&&S.roll===null&&!isAI(S.turn))msg(`Torn de: ${pname(S.turn)}. Tira els daus.`)},extra?0:900)}
+function pick(el){if(!el||busy||S.roll===null||isAI(S.turn))return;const pos=+el.dataset.pos;const m=S.moves.find(x=>x.from===pos);if(!m)return;
+  if(sel&&sel.from===pos){move(m);return}sel=m;draw();msg('Toca-la un altre cop per moure-la (la casella de destí és la marcada).')}
+$('board').addEventListener('click',e=>pick(e.target.closest('[data-pos]')));
+$('board').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(e.target.closest('[data-pos]'))}});
+$('roll').addEventListener('click',doRoll);
+function newGame(){S=fresh();sel=null;busy=false;$('win').classList.remove('on');names();draw();msg(mode==='ai'?'Comences tu: tira els daus.':'Comencen les blanques: tireu els daus.')}
+$('newg').addEventListener('click',newGame);$('again').addEventListener('click',newGame);
+$('mode').addEventListener('change',e=>{mode=e.target.value;score=[0,0];save();newGame()});
+$('lvl').addEventListener('change',e=>{lvl=+e.target.value;save()});
+$('rulesb').addEventListener('click',()=>$('rules').classList.add('on'));$('rclose').addEventListener('click',()=>$('rules').classList.remove('on'));
+const bw=$('bwrap'),bd=$('board');
+const fit=()=>{const W=bw.clientWidth,H=bw.clientHeight;if(!W||!H)return;
+  const s=Math.max(28,Math.floor(Math.min((W-12-8)/3,(H-12-28)/8,90)));
+  bd.style.setProperty('--s',s+'px');bd.classList.toggle('sm',s<50)};
+const ro=new ResizeObserver(fit);ro.observe(bw);fit();
+newGame();
+}
+</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+</body>
+</html>
