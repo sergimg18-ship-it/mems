@@ -1,161 +1,319 @@
 <!DOCTYPE html>
-<html lang="ca">
+<html lang="ca" data-bg="lapis">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#14275c">
+<meta name="theme-color" content="#0f1c52">
 <title>Joc Reial d'Ur</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: un objecte reial de fa 4.500 anys, tranquil i preciós, a punt per jugar.
-   IDEA: el tauler de petxina i lapislàtzuli del British Museum, posat dret al mòbil.
-   PICTURE: el tauler mateix, gran, amb rosetes de vuit pètals i fitxes de pedra.
-   COLOUR and TYPE: lapislàtzuli profund, petxina, cornalina i or; Marcellus + Figtree.
-   LAYOUT: títol petit, tauler al centre, daus i botó a sota; tot en una pantalla. */
-:root{color-scheme:light dark;--bg:light-dark(#1d3a86,#0d1a3f);--bg2:light-dark(#14275c,#081128);--ink:#f4ecda;--mut:light-dark(#c9d3ef,#9eabd0);--shell:#efe4cb;--shell2:#d9c9a3;--red:#b8412c;--gold:#e0b04a;--p0:#f7f1e3;--p1:#23201d;--hi:#ffd45a}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* PLA DE DISSENY
+   Veu: la peça del British Museum (cementiri reial d'Ur, c. 2600 aC) posada damunt d'una llosa, a punt per jugar.
+   Materials: petxina, lapislàtzuli, calcària vermella i betum. L'or només marca el que es pot tocar.
+   Lletra: Cinzel per a títols i xifres, Alegreya Sans per al text.
+   Composició: marca i marcador a dalt, el tauler al centre (dret o apaïsat, el que hi càpiga més gran), daus i tirada a sota.
+   El fons és una textura triada (lapislàtzuli, sorra o noguera): un sol món visual, sense tema clar/fosc automàtic. */
+:root{color-scheme:dark;--lap:#1d3c96;--lap2:#0f1c52;--shell:#f1e6cb;--shell2:#cdb98d;--red:#a8402b;--gold:#e4b95f;--gold2:#b3852d;--pitch:#17100a;--hi:#ffd66b;
+--ink:#f6eeda;--mut:#c6ceec;--title:#e4b95f;--fo:#ffd66b;--line:rgba(228,185,95,.42);--chip:rgba(6,12,40,.5);--wall:url(tex/lapis.webp);--wallc:#14286c;--shade:radial-gradient(130% 95% at 50% 28%,rgba(5,9,32,.08) 25%,rgba(4,8,28,.66));
+--fd:Cinzel,"Trajan Pro",Georgia,serif;--fb:"Alegreya Sans","Segoe UI",system-ui,sans-serif}
+:root[data-bg=sorra]{color-scheme:light;--fo:#16286b;--ink:#2b2014;--mut:#4f3d24;--title:#16286b;--line:rgba(22,40,107,.4);--chip:rgba(255,250,236,.5);--wall:url(tex/sorra.webp);--wallc:#d6bd8d;--shade:radial-gradient(130% 95% at 50% 28%,rgba(255,246,222,.3),rgba(120,88,40,.3))}
+:root[data-bg=noguera]{--ink:#f3e8d2;--mut:#d6c4a6;--chip:rgba(0,0,0,.36);--wall:url(tex/noguera.webp);--wallc:#2e1c10;--shade:radial-gradient(130% 95% at 50% 28%,rgba(0,0,0,.05) 25%,rgba(0,0,0,.55))}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
-body{margin:0;background:radial-gradient(120% 80% at 50% 0%,var(--bg),var(--bg2));color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-h1,h2{font-family:Marcellus,Georgia,serif;font-weight:400;margin:0;line-height:1.05;text-wrap:balance}
-button,select{font:inherit;color:inherit}
-button:focus-visible,select:focus-visible,.cell:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+body{margin:0;background:var(--shade),var(--wall) 0 0/384px,var(--wallc);color:var(--ink);font:500 16px/1.4 var(--fb);font-variant-numeric:lining-nums;overflow-x:clip}
+h1,h2,p{margin:0}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--fo);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ur-sig" viewBox="0 -832 3864 1041"><path d="M1384 127Q1322 71 1260 10Q1198 -52 1136 -102Q1197 -150 1252 -200Q1307 -249 1357 -300Q1247 -298 1118 -294Q988 -291 852 -286Q716 -280 585 -274Q454 -267 339 -258Q224 -250 136 -240Q48 -231 0 -220Q26 -328 0 -436Q41 -427 83 -420Q125 -413 166 -408Q206 -464 246 -524Q287 -585 320 -642Q352 -698 367 -742Q420 -679 489 -640Q435 -612 362 -549Q290 -486 206 -403L287 -395Q322 -433 352 -478Q383 -523 402 -572Q434 -524 483 -489Q437 -471 397 -446Q357 -422 322 -392Q414 -384 506 -377Q598 -370 690 -363Q635 -415 578 -460Q522 -505 449 -533Q473 -551 494 -572Q514 -592 530 -616Q543 -578 571 -534Q599 -491 638 -446Q676 -402 718 -361L804 -356Q769 -392 726 -436Q683 -479 638 -524Q592 -569 548 -610Q505 -650 467 -681Q429 -712 402 -726Q471 -764 524 -828Q538 -790 572 -734Q605 -677 650 -612Q695 -547 744 -480Q793 -413 837 -354Q965 -347 1094 -341Q1222 -335 1350 -332Q1297 -382 1243 -436Q1189 -490 1136 -531Q1208 -588 1270 -645Q1333 -702 1384 -759L1408 -746L1284 -531L1408 -316L1284 -102L1408 113Z M2595 112V106Q2482 68 2396 45Q2310 22 2244 10Q2177 -3 2123 -9Q2069 -15 2020 -18Q1972 -20 1921 -23Q1946 -64 1963 -109Q1800 -91 1681 -70Q1562 -49 1468 -11Q1478 -61 1478 -116Q1478 -169 1468 -226Q1548 -193 1680 -171Q1811 -149 1974 -140Q1980 -162 1984 -184Q1989 -205 1991 -227Q2033 -198 2072 -170Q2111 -142 2156 -114Q2202 -86 2262 -56Q2321 -26 2402 8Q2483 41 2595 79L2592 -41Q2558 -53 2512 -70Q2467 -88 2422 -105Q2376 -122 2341 -134Q2306 -146 2294 -146Q2307 -166 2319 -187Q2331 -208 2338 -233Q2345 -224 2374 -202Q2403 -181 2442 -154Q2482 -128 2522 -102Q2562 -75 2592 -56L2586 -169Q2554 -180 2516 -194Q2478 -207 2442 -219Q2407 -231 2379 -240Q2351 -248 2339 -248Q2352 -268 2364 -289Q2376 -310 2383 -335Q2390 -326 2412 -308Q2434 -291 2464 -269Q2494 -247 2526 -225Q2558 -203 2585 -185Q2582 -243 2576 -298Q2537 -312 2498 -325Q2458 -338 2426 -348Q2395 -357 2381 -357Q2394 -377 2406 -398Q2418 -419 2425 -444Q2433 -435 2456 -416Q2479 -396 2510 -373Q2542 -350 2573 -328Q2571 -354 2568 -378Q2565 -403 2561 -427Q2516 -441 2479 -450Q2442 -460 2423 -461Q2436 -481 2448 -502Q2460 -523 2467 -548Q2476 -537 2500 -516Q2524 -494 2555 -471Q2548 -517 2540 -558Q2533 -598 2525 -634Q2390 -582 2292 -534Q2194 -485 2122 -440Q2050 -396 1991 -355Q1989 -376 1985 -398Q1981 -419 1974 -440Q1806 -422 1684 -401Q1563 -380 1468 -341Q1478 -391 1478 -446Q1478 -499 1468 -556Q1546 -523 1675 -502Q1804 -481 1964 -471Q1956 -494 1945 -516Q1934 -537 1921 -559Q1993 -564 2078 -573Q2162 -582 2270 -604Q2377 -626 2518 -667Q2514 -686 2510 -703Q2505 -720 2500 -736Q2551 -724 2605 -724Q2659 -724 2716 -736Q2693 -653 2671 -534Q2649 -414 2635 -254Q2621 -94 2621 112Z M3320 209 3304 194Q3273 164 3228 122Q3184 81 3132 34Q3081 -14 3028 -61Q2976 -108 2928 -149Q2879 -190 2840 -220Q2800 -249 2776 -261Q2809 -280 2836 -302Q2863 -325 2889 -357L2881 -350L2865 -365Q2896 -404 2938 -456Q2981 -507 3026 -562Q3072 -618 3112 -670Q3153 -723 3182 -766Q3211 -808 3220 -832Q3266 -773 3319 -740Q3372 -772 3419 -832Q3428 -808 3457 -766Q3486 -723 3526 -670Q3567 -618 3612 -562Q3658 -507 3700 -456Q3743 -404 3774 -365L3758 -350L3755 -352Q3781 -322 3807 -300Q3833 -279 3864 -261Q3840 -249 3800 -218Q3759 -188 3708 -145Q3658 -102 3604 -53Q3549 -4 3496 44Q3442 93 3397 136Q3352 179 3320 209ZM3318 176Q3353 133 3405 72Q3457 11 3512 -54Q3454 -48 3396 -39Q3337 -30 3289 -20Q3241 -9 3211 3Q3217 -29 3217 -69Q3217 -107 3211 -140Q3238 -129 3291 -118Q3344 -108 3410 -99Q3475 -90 3538 -85Q3564 -117 3590 -148Q3615 -179 3637 -208Q3579 -203 3514 -196Q3450 -190 3389 -182Q3328 -175 3281 -166Q3234 -158 3211 -149Q3217 -181 3217 -221Q3217 -259 3211 -292Q3231 -284 3281 -276Q3331 -267 3397 -260Q3463 -253 3532 -247Q3602 -241 3660 -237Q3692 -278 3715 -311Q3738 -344 3745 -362L3737 -369Q3695 -365 3636 -360Q3578 -355 3514 -348Q3449 -342 3388 -334Q3328 -327 3281 -319Q3234 -311 3211 -302Q3217 -334 3217 -374Q3217 -412 3211 -445Q3229 -438 3272 -430Q3316 -423 3374 -416Q3432 -409 3495 -403Q3558 -397 3617 -393Q3676 -389 3719 -387Q3687 -417 3650 -450Q3613 -483 3575 -517Q3509 -510 3438 -500Q3366 -491 3306 -480Q3246 -468 3211 -454Q3217 -486 3217 -526Q3217 -564 3211 -597Q3231 -589 3268 -580Q3304 -572 3351 -565Q3398 -558 3448 -552Q3499 -546 3547 -542Q3483 -598 3422 -646Q3361 -694 3319 -718Q3281 -696 3228 -654Q3174 -612 3114 -560Q3054 -509 2996 -457Q2939 -405 2894 -362Q2902 -342 2929 -304Q2956 -265 2995 -216Q3034 -166 3079 -112Q3124 -57 3168 -4Q3213 50 3252 96Q3292 143 3318 176Z"/></symbol></svg>
+<div class="app" id="app">
+
 <style>
-.wrap{max-width:520px;margin:0 auto;padding:8px 14px;display:flex;flex-direction:column;gap:8px;height:100vh;height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
-.top{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.top h1{font-size:26px}
-.tb{display:flex;gap:6px}
-.mode{display:flex;gap:6px;align-items:center}
-.mode select,.lnk{appearance:none;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:0 10px;min-height:40px;font-size:16px;cursor:pointer}
-.mode select option{color:#111}
-.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;color:var(--mut);flex-wrap:wrap}
-.scores{display:flex;gap:2px;margin-left:auto}.who{padding:6px 8px}.mode select{padding:0 7px;font-size:15px;flex:none}.who{padding:6px 6px;gap:5px}.bar{flex-wrap:nowrap}
-.who{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;transition:background .3s}
-.who.on{background:rgba(224,176,74,.22);color:var(--ink)}
-.chip{width:16px;height:16px;border-radius:50%;flex:none;box-shadow:inset 0 -2px 0 rgba(0,0,0,.25)}
-.c0{background:var(--p0)}.c1{background:var(--p1);border:1px solid #777}
+.app{position:relative;height:100%;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.wrap{height:100%;max-width:1180px;margin:0 auto;padding:10px 14px 12px;display:flex;flex-direction:column;gap:8px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand h1{font:600 clamp(18px,5.4vw,30px)/1 var(--fd);letter-spacing:.05em;color:var(--title);text-shadow:0 1px 0 rgba(0,0,0,.3);text-wrap:balance}
+.sub{display:flex;align-items:center;gap:8px;margin-top:6px;white-space:nowrap;font:500 11px/1 var(--fd);letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.sub svg{height:14px;width:52px;fill:var(--title);flex:none}
+.tb{display:flex;gap:8px;flex:none}
+.brand{flex:1 1 0}
+.ib{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:44px;min-height:44px;padding:0 13px;border-radius:10px;border:1px solid var(--line);background:var(--chip);font-size:15px;cursor:pointer}
+.ib svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ib:hover{border-color:var(--title)}
+.ib.arm{border-color:var(--gold);background:var(--gold);color:#2a1a06}
+@media (max-width:500px){.ib span{display:none}.ib{padding:0}}
+@media (max-width:430px){.sub .lg{display:none}}
 </style>
-<div class="wrap">
+<div class="wrap" id="wrap">
 <header class="top">
-<h1>Joc Reial d'Ur</h1>
-<div class="tb"><button class="lnk" id="newg">Nova</button><button class="lnk" id="rulesb" aria-label="Com es juga">Regles</button></div>
-</header>
-<div class="bar">
-<div class="mode">
-<select id="mode" aria-label="Mode de joc"><option value="ai">Contra la IA</option><option value="pvp">Dos jugadors</option></select>
-<select id="lvl" aria-label="Nivell de la IA"><option value="0">Fàcil</option><option value="1" selected>Normal</option><option value="2">Difícil</option></select>
+<div class="brand">
+<h1>Joc Reial d’Ur</h1>
+<p class="sub"><svg role="img" aria-label="Ur, escrit en cuneïforme"><use href="#ur-sig"/></svg><span><span class="lg">Mesopotàmia, </span>c. 2600 aC</span></p>
 </div>
-<div class="scores"><div class="who" id="who1"><span class="chip c1"></span><span id="n1">IA</span> <b id="s1">0</b></div><div class="who" id="who0"><span class="chip c0"></span><span id="n0">Tu</span> <b id="s0">0</b></div></div>
+<div class="tb">
+<button class="ib" id="newb" type="button" aria-label="Nova partida"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5"/><path d="M4.5 4.5v4.6h4.6"/></svg><span>Nova</span></button>
+<button class="ib" id="rulesb" type="button" aria-label="Com es juga"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.4 9.3a2.7 2.7 0 1 1 3.8 2.5c-.8.4-1.2 1-1.2 1.9M12 17v.1"/></svg><span>Regles</span></button>
+<button class="ib" id="optb" type="button" aria-label="Opcions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg><span>Opcions</span></button>
+</div>
+</header>
+
+<style>
+.sb{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;max-width:620px;margin:0 auto}
+.pl{display:flex;align-items:center;gap:8px;min-height:40px;padding:4px 14px 4px 6px;border-radius:999px;border:1px solid transparent;transition:background .3s,border-color .3s}
+.pl.r{flex-direction:row-reverse;padding:4px 6px 4px 14px}
+.pl.on{background:var(--chip);border-color:var(--line)}
+.pl .d{--z:26px;flex:none}
+.nm{font-size:17px;line-height:1}
+.tn{display:none;font:600 10px/1 var(--fd);letter-spacing:.16em;text-transform:uppercase;color:var(--title)}
+.pl.on .tn{display:inline}
+.sc{display:flex;align-items:baseline;gap:9px;font:600 23px/1 var(--fd);color:var(--title);font-variant-numeric:lining-nums tabular-nums}
+.sc i{font-style:normal;font-size:15px;color:var(--mut)}
+/* Fitxes: petxina amb cinc punts de lapislàtzuli, i pissarra amb cinc punts de petxina, com les del museu */
+.d{--z:calc(var(--s)*.68);position:relative;display:block;width:var(--z);height:var(--z);border-radius:50%;
+--dots:var(--dot) 50% 50%/19% 19% no-repeat,var(--dot) 25% 25%/19% 19% no-repeat,var(--dot) 75% 25%/19% 19% no-repeat,var(--dot) 25% 75%/19% 19% no-repeat,var(--dot) 75% 75%/19% 19% no-repeat;
+background:var(--dots),var(--face);box-shadow:0 calc(var(--z)*.07) 0 var(--edge),0 calc(var(--z)*.15) calc(var(--z)*.14) rgba(0,0,0,.5),inset 0 0 0 1px var(--rim),inset 0 calc(var(--z)*.05) calc(var(--z)*.06) rgba(255,255,255,.3)}
+.p0 .d,.d.p0{--face:radial-gradient(circle at 36% 28%,#fffdf5,#efe3c8 52%,#cbb688);--edge:#9d8a62;--rim:rgba(120,92,44,.55);--dot:radial-gradient(closest-side,#3a66d2,#1b3690 62%,#0c1a50 80%,rgba(12,26,80,0) 88%)}
+.p1 .d,.d.p1{--face:radial-gradient(circle at 36% 28%,#6f6e78,#2c2b31 50%,#101013);--edge:#050506;--rim:rgba(0,0,0,.7);--dot:radial-gradient(closest-side,#fffaf0,#e6d9b8 62%,#8e7f5c 80%,rgba(142,127,92,0) 88%)}
+</style>
+<div class="sb">
+<div class="pl" id="who1"><span class="d p1" aria-hidden="true"></span><span class="nm" id="n1">IA</span><span class="tn">torn</span></div>
+<div class="sc" aria-label="Partides guanyades"><b id="s1">0</b><i>–</i><b id="s0">0</b></div>
+<div class="pl r" id="who0"><span class="d p0" aria-hidden="true"></span><span class="nm" id="n0">Tu</span><span class="tn">torn</span></div>
 </div>
 
 <style>
 .bwrap{flex:1 1 auto;min-height:0;display:grid;place-items:center}
-.board{--s:48px;position:relative;display:grid;grid-template-columns:repeat(3,var(--s));grid-template-rows:repeat(8,var(--s));gap:4px;padding:6px;background:linear-gradient(160deg,#2a1d12,#140d07);border-radius:12px;box-shadow:0 14px 30px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08)}
-.cell{position:relative;border:0;padding:0;border-radius:6px;background:var(--shell);box-shadow:inset 0 -3px 0 var(--shell2),inset 0 0 0 1px rgba(0,0,0,.15);display:grid;place-items:center;cursor:default;overflow:hidden}
-.cell svg.pat{position:absolute;inset:8%;width:84%;height:84%}
-.cell.gap{background:transparent;box-shadow:none;overflow:visible}
-.cell.can{cursor:pointer}
-.cell.tgt::after{content:"";position:absolute;inset:3px;border:3px dashed var(--hi);border-radius:5px;animation:pulse 1s ease-in-out infinite alternate}
-@keyframes pulse{from{opacity:.45}to{opacity:1}}
-.pc{position:relative;z-index:2;width:72%;aspect-ratio:1;border-radius:50%;transition:transform .2s}
-.pc.p0{background:radial-gradient(circle at 35% 30%,#fff,var(--p0) 45%,#cfc3a6);box-shadow:0 3px 5px rgba(0,0,0,.45)}
-.pc.p1{background:radial-gradient(circle at 35% 30%,#6a625a,var(--p1) 50%,#000);box-shadow:0 3px 5px rgba(0,0,0,.55)}
-.pc::after{content:"";position:absolute;inset:30%;border-radius:50%;background:radial-gradient(circle,currentColor 0 22%,transparent 24%),conic-gradient(from 0deg,transparent 0 10%,currentColor 0 15%,transparent 0 35%,currentColor 0 40%,transparent 0 60%,currentColor 0 65%,transparent 0 85%,currentColor 0 90%,transparent 0);opacity:.35}
-.pc.p0{color:#7a5a28}.pc.p1{color:#e0b04a}
-.can .pc{outline:3px solid var(--hi);outline-offset:1px;animation:bob .8s ease-in-out infinite alternate}
-@keyframes bob{to{transform:translateY(-3px)}}
-.pile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:100%;height:100%;overflow:hidden;border-radius:8px;font-size:11px;line-height:1.1;color:var(--mut);border:1px dashed rgba(255,255,255,.18);background:rgba(255,255,255,.04)}
-.pile .stk{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;max-width:90%}
-.pile .stk i{width:7px;height:7px;border-radius:50%;display:block}
-.pile b{font-size:16px;color:var(--ink);font-weight:700}
-.board.sm .pile span,.board.sm .pile .stk{display:none}
-.pile.can{border:2px solid var(--hi);background:rgba(255,212,90,.14);cursor:pointer;color:var(--ink)}
-.pile.tgt{border:2px dashed var(--hi)}
+/* El tauler: tres blocs (4x3, pont de 2, 2x3) dibuixats per capes perquè el marc segueixi la silueta */
+.board{--s:56px;--g:4px;--f1:16px;--f2:11px;--f3:6px;--f4:4px;--u:calc(var(--s) + var(--g));--o:calc((var(--f1) - var(--g))/2);--bw:calc(var(--f2) - var(--f3));--d1:calc(var(--bw)*1.7);--d2:calc(var(--bw)*2.3);
+position:relative;display:grid;grid-template-columns:repeat(3,var(--s));grid-template-rows:repeat(8,var(--s));gap:var(--g);margin:var(--f1)}
+.board.h{grid-template-columns:repeat(8,var(--s));grid-template-rows:repeat(3,var(--s))}
+.b,.cell,.spot{grid-row:var(--r1)/var(--r2,auto);grid-column:var(--c1)/var(--c2,auto)}
+.h .b,.h .cell,.h .spot{grid-row:var(--c1)/var(--c2,auto);grid-column:var(--r1)/var(--r2,auto)}
+.b{pointer-events:none}
+.b0{z-index:0;margin:calc(var(--f1)*-1);border-radius:calc(var(--f1)*.7);box-shadow:0 calc(var(--s)*.16) calc(var(--s)*.34) rgba(0,0,0,.55),0 2px 5px rgba(0,0,0,.4)}
+.b1{z-index:1;margin:calc(var(--f1)*-1);border-radius:calc(var(--f1)*.7);background:linear-gradient(rgba(12,7,3,.42),rgba(12,7,3,.6)),url(tex/noguera.webp) 0 0/300px #2a180d;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -2px 3px rgba(0,0,0,.55)}
+.b2{z-index:2;margin:calc(var(--f2)*-1);border-radius:3px;background:
+repeating-linear-gradient(90deg,var(--shell) 0 var(--d1),var(--lap) var(--d1) var(--d2)) 0 0/100% var(--bw) no-repeat,
+repeating-linear-gradient(90deg,var(--shell) 0 var(--d1),var(--lap) var(--d1) var(--d2)) 0 100%/100% var(--bw) no-repeat,
+repeating-linear-gradient(0deg,var(--shell) 0 var(--d1),var(--lap) var(--d1) var(--d2)) 0 0/var(--bw) 100% no-repeat,
+repeating-linear-gradient(0deg,var(--shell) 0 var(--d1),var(--lap) var(--d1) var(--d2)) 100% 0/var(--bw) 100% no-repeat,var(--pitch)}
+.b3{z-index:3;margin:calc(var(--f3)*-1);border-radius:2px;background:var(--pitch)}
+.b4{z-index:4;margin:calc(var(--f4)*-1);border-radius:1px;background:linear-gradient(rgba(52,96,214,.28),rgba(52,96,214,.28)),url(tex/lapis.webp) 0 0/256px var(--lap)}
+.cell{z-index:5;position:relative;border-radius:calc(var(--s)*.05);background:url(tex/shell.webp) var(--bx,0) var(--by,0)/220px var(--shell);
+box-shadow:inset 0 0 0 1px rgba(70,48,14,.5),inset 0 2px 0 rgba(255,255,255,.5),inset 0 calc(var(--s)*-.04) calc(var(--s)*.07) rgba(120,88,34,.34),inset 0 0 0 99px var(--tone,transparent)}
+.cell svg{position:absolute;inset:8%;width:84%;height:84%;display:block}
+.L{fill:var(--lap);stroke:#0b1740;stroke-width:1}.R{fill:var(--red);stroke:#5a1c10;stroke-width:1}.W{fill:#fdf8ea}
+.Ls{fill:none;stroke:var(--lap);stroke-width:2.6}.Lw{fill:#fbf5e4;stroke:var(--lap);stroke-width:3.6}.Pw{fill:#fdf8ea;stroke:#0b1740;stroke-width:1}
+.cell.bloom::after{content:"";position:absolute;inset:-3px;border-radius:inherit;box-shadow:0 0 0 3px var(--hi),0 0 24px 9px rgba(255,214,107,.8);animation:bloom 1.1s ease-out forwards}
+@keyframes bloom{0%{opacity:0}18%{opacity:1}100%{opacity:0}}
+/* Llocs de sortida i d'arribada, a les osques del tauler */
+.spot{--dr:1;z-index:5;position:relative;display:grid;place-items:center;transform:translateY(calc(var(--dr)*var(--o)))}
+.spot.end{--dr:-1}
+.h .spot{transform:translate(calc(var(--dr)*var(--o)),var(--pq,0px))}
+.h .spot.s0{--pq:calc(var(--o)*1.5)}.h .spot.s1{--pq:calc(var(--o)*-1)}
+.spot::before{content:"";width:62%;aspect-ratio:1;border-radius:50%;border:1.5px dashed var(--line);background:var(--chip);transform:translateY(calc(var(--s)*.105))}
+.spot.end::before{border-style:solid}
+.spot.goal::before{border-color:var(--hi);box-shadow:0 0 0 3px rgba(255,214,107,.3),0 0 16px rgba(255,214,107,.55)}
+.lbl{position:absolute;top:50%;display:flex;flex-direction:column;align-items:center;gap:3px;font:600 clamp(10px,calc(var(--s)*.14),13px)/1 var(--fd);letter-spacing:.16em;text-transform:uppercase;color:var(--mut);white-space:nowrap;transform:translateY(-30%)}
+.lbl b{font-size:clamp(18px,calc(var(--s)*.27),27px);letter-spacing:0;color:var(--ink);font-variant-numeric:lining-nums}
+.s1 .lbl{right:calc(100% + 9px)}.s0 .lbl{left:calc(100% + 9px)}
+.h .lbl{top:auto;right:auto;left:50%;transform:translateX(-50%)}
+.h .s1 .lbl{bottom:calc(100% + var(--s)*.3)}.h .s0 .lbl{top:calc(100% + var(--s)*.24)}
+.sm .lbl span{display:none}
+/* Fitxes i marca de destí: es col·loquen per fila i columna, i el CSS les gira amb el tauler */
+.at{--dr:0;--pq:0px;position:absolute;left:0;top:0;width:var(--s);height:var(--s);transform:translate(calc(var(--c)*var(--u)),calc(var(--r)*var(--u) + var(--dr)*var(--o)))}
+.h .at{transform:translate(calc(var(--r)*var(--u) + var(--dr)*var(--o)),calc(var(--c)*var(--u) + var(--pq)))}
+.at.st{--dr:1}.at.st.en{--dr:-1}
+.h .at.st.p0{--pq:calc(var(--o)*1.5)}.h .at.st.p1{--pq:calc(var(--o)*-1)}
+.pc{--lift:0;--sc:1;z-index:20;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:none;pointer-events:none;transition:transform .17s cubic-bezier(.35,.1,.3,1)}
+.pc .d{transform:translateY(calc(var(--s)*(.105*var(--stk,0) - .036*var(--k,0) - var(--lift)))) scale(var(--sc));transition:transform .17s,box-shadow .17s}
+.pc.st{--stk:1;--sc:.86}
+.pc.can{pointer-events:auto;cursor:pointer}
+.pc.can .d::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:3px solid var(--hi);box-shadow:0 0 0 1.5px rgba(46,28,4,.75),inset 0 0 0 1.5px rgba(46,28,4,.55),0 0 13px 3px rgba(255,214,107,.7);animation:halo 1s ease-in-out infinite alternate}
+@keyframes halo{from{opacity:.5;transform:scale(.97)}to{opacity:1;transform:scale(1.05)}}
+.pc.sel{--lift:.07;--sc:1.08}.pc.sel.st{--sc:.95}
+.pc.mv{--lift:.1;--sc:1.12}
+.pc.mv .d,.pc.sel .d{box-shadow:0 calc(var(--z)*.07) 0 var(--edge),0 calc(var(--z)*.3) calc(var(--z)*.3) rgba(0,0,0,.5),inset 0 0 0 1px var(--rim),inset 0 calc(var(--z)*.05) calc(var(--z)*.06) rgba(255,255,255,.3)}
+.pc.hit .d{animation:hit .26s ease-in-out}
+@keyframes hit{25%{transform:translateX(-12%) rotate(-10deg)}75%{transform:translateX(12%) rotate(10deg)}}
+.pc:focus-visible,.tgt:focus-visible{outline:0}.pc:focus-visible .d{outline:3px solid #fff;outline-offset:4px}.tgt:focus-visible::before{outline:3px solid #fff;outline-offset:3px}
+.tgt{z-index:50;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:none;cursor:pointer}
+.tgt[hidden]{display:none}
+.tgt::before{content:"";width:78%;aspect-ratio:1;border-radius:50%;border:3.5px dashed var(--hi);background:rgba(255,214,107,.26);box-shadow:0 0 0 2px rgba(46,28,4,.7),inset 0 0 0 1.5px rgba(46,28,4,.45),0 0 16px rgba(255,214,107,.6);animation:turn 10s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+.tgt.cap::before{border-style:solid;border-color:#ffb9a3;background:rgba(214,74,45,.34)}
+.tgt.st::before{width:58%;animation:none;transform:translateY(calc(var(--s)*.105))}
+.tgt.pre{pointer-events:none;opacity:.6}
 </style>
-<div class="bwrap" id="bwrap"><div class="board" id="board" role="grid" aria-label="Tauler"></div></div>
+<div class="bwrap" id="bwrap"><div class="board" id="board" role="group" aria-label="Tauler"></div></div>
 
 <style>
-.ctl{display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap}
-.dice{display:flex;gap:8px;align-items:center}
-.dice svg{width:40px;height:36px;transition:transform .25s}
-.dice.roll svg{animation:shake .35s ease-in-out}
-@keyframes shake{25%{transform:rotate(-18deg) translateY(-6px)}75%{transform:rotate(14deg) translateY(-3px)}}
-.sum{font-family:Marcellus,serif;font-size:34px;min-width:1ch;text-align:center;color:var(--gold)}
-.go{min-height:52px;padding:0 26px;border-radius:14px;border:0;background:linear-gradient(180deg,#f0c463,#c9922b);color:#2a1a06;font-weight:700;font-size:17px;box-shadow:0 4px 0 #8a5f17;cursor:pointer}
-.go:active{transform:translateY(2px);box-shadow:0 2px 0 #8a5f17}
-.go:disabled{filter:grayscale(.7) brightness(.75);cursor:default}
-.msg{margin:0;min-height:2.6em;text-align:center;font-size:14px;line-height:1.3;color:var(--ink)}
-.ctl{flex:none;flex-wrap:nowrap;gap:8px}.dice{gap:4px}.dice svg{width:30px;height:28px}.go{padding:0 16px;white-space:nowrap}.sum{font-size:28px}
+.msg{min-height:2.75em;display:grid;place-items:center;text-align:center;font-size:16.5px;line-height:1.3;text-wrap:balance;text-shadow:0 1px 0 rgba(0,0,0,.25)}
+:root[data-bg=sorra] .msg{text-shadow:none}
+.ctl{display:flex;align-items:center;justify-content:center;gap:10px}
+.tray{display:flex;align-items:center;padding:5px 9px;border-radius:14px;border:1px solid rgba(228,185,95,.3);background:linear-gradient(#0b0705,#1c130b);box-shadow:inset 0 2px 6px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.1);transition:opacity .3s}
+.tray.old,.sum.old{opacity:.55}
+.dw{width:35px;height:40px;display:grid;place-items:center;transform:translate(var(--x,0px),var(--y,0px)) rotate(var(--a,0deg))}
+.die{width:33px;height:30px;overflow:visible;filter:drop-shadow(0 2px 1.5px rgba(0,0,0,.65))}
+.f1{fill:#4a72d8}.f2{fill:#2b4cab}.f3{fill:#172c74}.ed{fill:none;stroke:#0a1640;stroke-width:1.1;stroke-linejoin:round}
+.tp{fill:#fffaf0;stroke:#d9b160;stroke-width:1.2;stroke-linejoin:round}.bt{fill:#e9dcc0;opacity:.7}
+.dw.hit .die{filter:drop-shadow(0 0 5px rgba(255,214,107,.95)) drop-shadow(0 2px 1.5px rgba(0,0,0,.65))}
+.tray.roll .dw{animation:tumble .55s cubic-bezier(.3,.6,.4,1)}
+.tray.roll .dw:nth-child(2){animation-duration:.5s}.tray.roll .dw:nth-child(3){animation-duration:.58s}.tray.roll .dw:nth-child(4){animation-duration:.47s}
+@keyframes tumble{0%{transform:translate(0,-26px) rotate(calc(var(--a) - 300deg)) scale(1.15)}60%{transform:translate(var(--x),calc(var(--y) - 7px)) rotate(calc(var(--a) - 30deg))}80%{transform:translate(var(--x),var(--y)) rotate(calc(var(--a) + 8deg))}}
+.sum{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:600 25px/1 var(--fd);font-variant-numeric:lining-nums;color:var(--gold);background:radial-gradient(circle at 36% 30%,#27489f,#0f1c52);border:2px solid var(--gold);box-shadow:0 2px 6px rgba(0,0,0,.45),inset 0 0 0 2px rgba(0,0,0,.25);transition:opacity .3s}
+.sum.pop{animation:pop .3s ease-out}
+@keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.14)}}
+.go{flex:1 1 150px;max-width:290px;min-height:54px;padding:4px 16px;border-radius:12px;border:1px solid #8a611a;background:linear-gradient(180deg,#f8dd92,#e4b95f 46%,#bd8c31);color:#2a1a06;font:700 15px/1.15 var(--fd);letter-spacing:.07em;text-transform:uppercase;text-wrap:balance;box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 3px 0 #7a5415,0 9px 16px rgba(0,0,0,.35);cursor:pointer}
+.go:hover:not(:disabled){filter:brightness(1.06)}
+.go:active:not(:disabled){transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 1px 0 #7a5415}
+.go:disabled,.go.off{background:linear-gradient(180deg,#b8aa88,#9c8b63 46%,#7f6f4b);border-color:#4f4228;color:#1c160a;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 3px 0 #4a3d22;cursor:default}
+/* Pantalla baixa i apaïsada (mòbil de costat): el tauler a l'esquerra i tot el comandament en una columna */
+@media (orientation:landscape) and (max-height:560px){
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,290px);grid-template-rows:auto auto 1fr auto;column-gap:16px;max-width:none}
+.bwrap{grid-column:1;grid-row:1/-1}.top,.sb,.msg,.ctl{grid-column:2}
+.top{grid-row:1}.sb{grid-row:2}.msg{grid-row:3;align-self:center}.ctl{grid-row:4;flex-wrap:wrap}
+.brand h1{font-size:20px}.sub .lg,.ib span{display:none}.ib{padding:0}.go{flex-basis:100%;max-width:none}}
+/* Mòbils baixets: s'estreny el comandament perquè el tauler guanyi alçada */
+@media (orientation:portrait) and (max-height:700px){.wrap{gap:6px;padding:8px 14px 10px}.pl{min-height:36px}.msg{min-height:2.5em;font-size:15.5px}.go{min-height:50px}}
+/* Pantalles amples i altes (tauleta, escriptori): comandament una mica més gran */
+@media (min-width:720px) and (min-height:720px){.wrap{padding:16px 22px 20px;gap:12px}.nm{font-size:19px}.sc{font-size:27px}.msg{font-size:19px}.tray{padding:6px 12px}.dw{width:44px;height:50px}.die{width:42px;height:38px}.sum{width:56px;height:56px;font-size:30px}.go{min-height:60px;max-width:340px;font-size:17px}}
 </style>
 <p class="msg" id="msg" aria-live="polite"></p>
 <div class="ctl">
-<div class="dice" id="dice" aria-live="polite"></div>
-<div class="sum" id="sum">–</div>
-<button class="go" id="roll">Tira els daus</button>
+<div class="tray" id="dice" role="img" aria-label="Daus"></div>
+<output class="sum" id="sum" aria-label="Tirada">–</output>
+<button class="go" id="roll" type="button">Tira els daus</button>
 </div>
 </div>
 
 <style>
-.dlg{position:fixed;inset:0;display:none;place-items:center;background:rgba(5,10,30,.7);z-index:10;padding:20px}
+.dlg{position:absolute;inset:0;z-index:100;display:none;place-items:center;padding:16px;background:rgba(4,7,24,.76)}
 .dlg.on{display:grid}
-.card{background:var(--shell);color:#2a2116;border-radius:16px;padding:22px;max-width:440px;width:100%;max-height:85svh;overflow:auto;box-shadow:0 20px 50px rgba(0,0,0,.5)}
-.card h2{font-size:30px;margin-bottom:8px;color:#14275c}
-.card ul{padding-left:1.1em;margin:8px 0}.card li{margin:4px 0}
-.card .go{margin-top:12px;width:100%}
+.card{position:relative;width:100%;max-width:470px;max-height:100%;overflow:auto;color-scheme:light;color:#2a2014;background:url(tex/shell.webp) 0 0/256px #f1e6cb;border-radius:12px;padding:30px 22px 20px;box-shadow:0 24px 60px rgba(0,0,0,.6),inset 0 0 0 1px rgba(90,64,20,.45)}
+.card::before{content:"";position:absolute;inset:0 0 auto;height:9px;background:repeating-linear-gradient(90deg,#1d3c96 0 15px,#f1e6cb 15px 18px,#a8402b 18px 33px,#f1e6cb 33px 36px);box-shadow:0 1px 0 rgba(60,40,10,.5)}
+.card h2{font:600 26px/1.1 var(--fd);letter-spacing:.04em;color:#16286b;margin-bottom:10px;text-wrap:balance}
+.card :focus-visible{outline-color:#16286b}
+.lead{margin-bottom:12px}
+.how{display:flow-root}
+.dia{margin:0 0 12px}.dia svg{display:block;width:100%;height:auto}
+.dia.v{float:right;width:31%;max-width:116px;margin:3px 0 8px 14px}
+.dc{fill:#fbf5e4;stroke:#1d3c96;stroke-width:1.2}.dr{fill:#1d3c96}.dp{fill:#fdf8ea}
+.p0l{fill:none;stroke:#16286b;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}.p1l{fill:none;stroke:#a8402b;stroke-width:2.2;stroke-dasharray:4 4;stroke-linejoin:round;stroke-linecap:round}
+.rl{margin:0;padding:0;list-style:none}.rl li{margin:0 0 8px;text-wrap:pretty}.rl b{color:#16286b}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;margin:4px 0 0;padding:10px 0 0;border-top:1px solid rgba(60,40,10,.3);font-size:14.5px;clear:both}
+.key span{display:inline-flex;align-items:center;gap:7px}.key svg{width:30px;height:12px;flex:none}.key svg.rk{width:16px;height:16px}
+.src{margin-top:10px;font-size:14.5px;color:#5a4628}
+.acts{display:flex;gap:10px;margin-top:16px}.acts .go{max-width:none;min-height:50px}
+.fs{border:0;margin:0 0 14px;padding:0}.fs legend{padding:0;margin-bottom:6px;font:600 12px/1 var(--fd);letter-spacing:.14em;text-transform:uppercase;color:#5a4628}
+.seg{display:flex;border:1px solid rgba(60,42,12,.5);border-radius:10px;overflow:hidden;background:rgba(255,255,255,.4)}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{flex:1;min-height:46px;display:grid;place-items:center;padding:4px 8px;text-align:center;line-height:1.15;cursor:pointer}
+.seg label+input+label{border-left:1px solid rgba(60,42,12,.35)}
+.seg input:checked+label,.seg label.on{background:#1d3c96;color:#fdf8ea;font-weight:700}
+.seg input:focus-visible+label{outline:3px solid #b3852d;outline-offset:-3px}
+.seg.bgs label{align-content:center;gap:5px;padding:7px 7px 6px}
+.sw{width:100%;height:30px;border-radius:5px;background-size:150px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.4)}
+.sw.a{background-image:url(tex/lapis.webp)}.sw.b{background-image:url(tex/sorra.webp)}.sw.c{background-image:url(tex/noguera.webp)}
+.note{margin:-6px 0 14px;font-size:14.5px;color:#5a4628}
+.win{text-align:center}.win svg{width:96px;height:96px;margin:2px auto 10px;display:block}.win p{font-size:17px}
+.dlg.on .win svg{animation:pop .45s ease-out}
 </style>
-<div class="dlg" id="rules"><div class="card">
-<h2>Com es juga</h2>
-<ul>
-<li>Cada jugador té <b>7 fitxes</b>. Guanya qui les fa sortir totes primer.</li>
-<li>Es tiren <b>4 daus tetraèdrics</b>; cada punta marcada val 1, així que la tirada va de 0 a 4.</li>
-<li>Les fitxes entren pel teu carril, pugen 4 caselles, baixen per les 8 del mig (compartides) i acaben pujant 2 caselles més pel teu carril. Per sortir cal la tirada <b>exacta</b>.</li>
-<li>Si caus sobre una fitxa rival al carril del mig, la <b>captures</b> i torna a l'inici.</li>
-<li>Caure en una <b>roseta</b> et dona una tirada extra. La roseta del mig és <b>segura</b>: no s'hi pot capturar.</li>
-<li>No pots caure sobre una fitxa teva. Si no pots moure, perds el torn.</li>
-</ul>
-<p style="font-size:14px;margin:6px 0 0">Regles de la reconstrucció d'Irving Finkel (British Museum).</p>
-<button class="go" id="rclose">Entesos</button>
+<div class="dlg" id="rules" role="dialog" aria-modal="true" aria-labelledby="rules-t"><div class="card">
+<h2 id="rules-t">Com es juga</h2>
+<p class="lead">És una cursa. Guanya qui fa arribar primer les seves 7 fitxes a la meta.</p>
+<div class="how">
+<figure class="dia" id="dia"></figure>
+<ol class="rl">
+<li><b>Tirada.</b> Es tiren 4 daus tetraèdrics. Cada dau que queda amb una punta marcada cap amunt val 1, i la tirada va de 0 a 4.</li>
+<li><b>Camí.</b> Les fitxes entren pel teu carril i hi avancen 4 caselles, recorren les 8 del carril central, que compartiu, i acaben amb 2 caselles més al teu carril.</li>
+<li><b>Captura.</b> Si caus sobre una fitxa rival al carril central, la fitxa torna al seu inici.</li>
+<li><b>Rosetes.</b> Caure en una roseta dona una tirada extra. A la roseta central no et poden capturar.</li>
+<li><b>Meta.</b> Per treure una fitxa del tauler cal la tirada exacta.</li>
+<li><b>Bloqueig.</b> No pots caure sobre una fitxa teva. Si no pots moure cap fitxa, perds el torn.</li>
+</ol>
+</div>
+<p class="key"><span><svg viewBox="0 0 30 12" aria-hidden="true"><path class="p0l" d="M2 6h26"/></svg>El teu camí</span><span><svg viewBox="0 0 30 12" aria-hidden="true"><path class="p1l" d="M2 6h26"/></svg>El del rival</span><span><svg class="rk" viewBox="0 0 16 16" aria-hidden="true"><rect class="dr" width="16" height="16" rx="2"/><circle class="dp" cx="8" cy="8" r="3.4"/></svg>Roseta</span></p>
+<p class="src">Regles de la reconstrucció d’Irving Finkel, del British Museum.</p>
+<div class="acts"><button class="go" id="rclose" type="button" data-focus>Entesos</button></div>
 </div></div>
-<div class="dlg" id="win"><div class="card" style="text-align:center">
+
+<div class="dlg" id="opts" role="dialog" aria-modal="true" aria-labelledby="opts-t"><div class="card">
+<h2 id="opts-t">Opcions</h2>
+<fieldset class="fs"><legend>Rival</legend><div class="seg">
+<input type="radio" name="mode" id="m-ai" value="ai"><label for="m-ai">Contra la IA</label>
+<input type="radio" name="mode" id="m-pvp" value="pvp"><label for="m-pvp">Dos jugadors</label>
+</div></fieldset>
+<p class="note">Canviar de rival comença una partida nova i posa el marcador a zero.</p>
+<fieldset class="fs" id="lvlfs"><legend>Nivell de la IA</legend><div class="seg">
+<input type="radio" name="lvl" id="l-0" value="0"><label for="l-0">Fàcil</label>
+<input type="radio" name="lvl" id="l-1" value="1"><label for="l-1">Normal</label>
+<input type="radio" name="lvl" id="l-2" value="2"><label for="l-2">Difícil</label>
+</div></fieldset>
+<fieldset class="fs"><legend>Fons</legend><div class="seg bgs">
+<input type="radio" name="bg" id="b-lapis" value="lapis"><label for="b-lapis"><span class="sw a"></span>Lapislàtzuli</label>
+<input type="radio" name="bg" id="b-sorra" value="sorra"><label for="b-sorra"><span class="sw b"></span>Sorra</label>
+<input type="radio" name="bg" id="b-noguera" value="noguera"><label for="b-noguera"><span class="sw c"></span>Noguera</label>
+</div></fieldset>
+<div class="acts"><button class="go" id="oclose" type="button" data-focus>Fet</button></div>
+</div></div>
+
+<div class="dlg" id="win" role="dialog" aria-modal="true" aria-labelledby="wt"><div class="card win">
+<svg viewBox="0 0 100 100" aria-hidden="true" id="wros"></svg>
 <h2 id="wt">Has guanyat!</h2><p id="wp"></p>
-<button class="go" id="again">Torna a jugar</button>
+<div class="acts"><button class="go" id="again" type="button" data-focus>Torna a jugar</button></div>
 </div></div>
+</div>
 
 <script>
 {
 const $=id=>document.getElementById(id);
-const ROS=new Set([4,8,14]), P=[1/16,4/16,6/16,4/16,1/16];
-// Graella vertical: 8 files x 3 columnes. Col 2 = carril jugador 0 (blanc), col 0 = jugador 1 (negre), col 1 = centre.
+const RM=matchMedia('(prefers-reduced-motion:reduce)');
+const ROS=new Set([4,8,14]),P=[1/16,4/16,6/16,4/16,1/16];
+// Graella dreta: 8 files x 3 columnes. Col 2 = carril del jugador 0 (blanques), col 0 = jugador 1 (negres), col 1 = centre.
+// Apaïsada, files i columnes s'intercanvien: ho fa el CSS amb la classe .h, aquí sempre es pensa en dret.
+// Posicions del camí: 0 = per entrar, 1-4 carril propi, 5-12 carril central, 13-14 carril propi, 15 = a la meta.
 const cellOf=(p,pos)=>{const side=p===0?2:0;
   if(pos>=1&&pos<=4)return[4-pos,side];
   if(pos>=5&&pos<=12)return[pos-5,1];
   if(pos===13||pos===14)return[20-pos,side];
   if(pos===0)return[4,side];return[5,side]};
-let S,mode='ai',lvl=1,score=[0,0],busy=false,sel=null;
-try{const st=JSON.parse(localStorage.getItem('ur-cfg')||'{}');if(st.mode)mode=st.mode;if(st.lvl!=null)lvl=+st.lvl;if(st.score)score=st.score}catch(e){}
-const save=()=>{try{localStorage.setItem('ur-cfg',JSON.stringify({mode,lvl,score}))}catch(e){}};
-$('mode').value=mode;$('lvl').value=lvl;
+let S,mode='ai',lvl=1,score=[0,0],bg='lapis',busy=false,sel=null,hov=null,ep=0,seq=0,vert=true;
+try{const st=JSON.parse(localStorage.getItem('ur-cfg')||'{}');
+  if(st.mode==='ai'||st.mode==='pvp')mode=st.mode;if(st.lvl!=null)lvl=Math.max(0,Math.min(2,+st.lvl||0));
+  if(Array.isArray(st.score))score=[+st.score[0]||0,+st.score[1]||0];if(['lapis','sorra','noguera'].includes(st.bg))bg=st.bg}catch(e){}
+const save=()=>{try{localStorage.setItem('ur-cfg',JSON.stringify({mode,lvl,score,bg}))}catch(e){}};
 
-const rosette=`<svg class="pat" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#1f3f8f"/>${[0,45,90,135,180,225,270,315].map(a=>`<ellipse cx="20" cy="9" rx="4.2" ry="8" fill="#e8dcc0" stroke="#b8412c" stroke-width="1" transform="rotate(${a} 20 20)"/>`).join('')}<circle cx="20" cy="20" r="5" fill="#b8412c"/><circle cx="20" cy="20" r="2" fill="#e0b04a"/></svg>`;
-const eyes=`<svg class="pat" viewBox="0 0 40 40"><rect x="2" y="2" width="36" height="36" rx="4" fill="#1f3f8f"/>${[[11,11],[29,11],[11,29],[29,29],[20,20]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5.2" fill="#efe4cb"/><circle cx="${x}" cy="${y}" r="2.4" fill="#23201d"/>`).join('')}</svg>`;
-const dots=`<svg class="pat" viewBox="0 0 40 40"><rect x="5" y="5" width="30" height="30" rx="3" fill="none" stroke="#1f3f8f" stroke-width="2"/>${[[13,13],[27,13],[13,27],[27,27]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="#b8412c"/>`).join('')}<circle cx="20" cy="20" r="3" fill="#1f3f8f"/></svg>`;
-const zig=`<svg class="pat" viewBox="0 0 40 40"><path d="M4 12 L12 4 L20 12 L28 4 L36 12 M4 24 L12 16 L20 24 L28 16 L36 24 M4 36 L12 28 L20 36 L28 28 L36 36" fill="none" stroke="#1f3f8f" stroke-width="3"/></svg>`;
-const patFor=(r,c)=>{const key=r+','+c;
-  if(['0,0','0,2','3,1','6,0','6,2'].includes(key))return rosette;
-  if(c===1&&r===7)return zig;
-  if((r+c)%3===0)return eyes;return dots};
+// ---- Motius de les caselles: com al tauler del museu, 5 rosetes, 5 d'ulls, 5 de punts encerclats i 5 variants de cinc punts
+const Q=[[26,26],[74,26],[50,50],[26,74],[74,74]];
+const pet='M50 50C39.5 40 39.5 21 50 7C60.5 21 60.5 40 50 50Z';
+const rosette=()=>`<circle class="L" cx="50" cy="50" r="47"/>${[0,1,2,3,4,5,6,7].map(i=>`<path class="${i%2?'R':'Pw'}" d="${pet}" transform="rotate(${i*45} 50 50)"/>`).join('')}<circle class="R" cx="50" cy="50" r="8.5"/><circle class="W" cx="50" cy="50" r="3.4"/>`;
+const frame='<rect class="Ls" x="4" y="4" width="92" height="92" rx="3"/>';
+const eyes=()=>frame+[[28,30],[72,30],[28,70],[72,70]].map(([x,y])=>`<path class="Lw" d="M${x-18} ${y}Q${x} ${y-16} ${x+18} ${y}Q${x} ${y+16} ${x-18} ${y}Z"/><circle class="L" cx="${x}" cy="${y}" r="6.6"/><circle class="W" cx="${x-2}" cy="${y-2}" r="1.9"/>`).join('')+'<circle class="R" cx="50" cy="50" r="4.4"/>';
+const rings=()=>frame+Q.map(([x,y])=>`<circle class="Lw" cx="${x}" cy="${y}" r="11.5"/><circle class="R" cx="${x}" cy="${y}" r="4.8"/>`).join('');
+const five=(x,y,d,r)=>[[-d,-d],[d,-d],[0,0],[-d,d],[d,d]].map(([a,b],i)=>`<circle class="${i===2?'R':'L'}" cx="${x+a}" cy="${y+b}" r="${r}"/>`).join('');
+const fours=()=>frame+'<path class="Ls" d="M50 4V96M4 50H96"/>'+[[28,28],[72,28],[28,72],[72,72]].map(([x,y])=>five(x,y,9.5,3.6)).join('');
+const fives=()=>frame+Q.map(([x,y])=>five(x,y,8,3.1)).join('');
+const loz=()=>frame+[20,50,80].map((y,j)=>[20,50,80].map((x,i)=>`<path class="${(i+j)%2?'R':'L'}" d="M${x} ${y-13}L${x+13} ${y}L${x} ${y+13}L${x-13} ${y}Z"/><circle class="W" cx="${x}" cy="${y}" r="2.8"/>`).join('')).join('');
+const kind=(r,c)=>{const k=r+','+c;
+  if(['0,0','0,2','3,1','6,0','6,2'].includes(k))return rosette;
+  if(['1,0','3,0','1,2','3,2','6,1'].includes(k))return eyes;
+  if(['2,0','2,2','1,1','4,1','7,1'].includes(k))return rings;
+  if(k==='5,1')return fives;if(r===7)return loz;return fours};
+const motif=(r,c)=>`<svg viewBox="0 0 100 100" aria-hidden="true">${kind(r,c)()}</svg>`;
 
-function fresh(){return{pos:[Array(7).fill(0),Array(7).fill(0)],turn:0,roll:null,dice:[],moves:[],over:false}}
+// ---- Regles i IA (sense canvis)
+function fresh(){return{pos:[Array(7).fill(0),Array(7).fill(0)],turn:0,roll:null,dice:[],moves:[],over:false,shown:false}}
 function legal(st,p,r){if(!r)return[];const o=1-p,out=[],seen=new Set();
   st.pos[p].forEach((f,i)=>{if(f===15)return;const t=f+r;if(t>15||seen.has(f))return;
     if(t<15&&st.pos[p].includes(t))return;
@@ -176,68 +334,165 @@ function choose(st,p,ms){
     if(v>bv){bv=v;bm=m}}return bm}
 function best1(st,p,ms){let bm=ms[0],bv=-1e9;for(const m of ms){const v=ev(apply(st,p,m),p)+(ROS.has(m.to)?3:0)+(m.cap>=0?2:0);if(v>bv){bv=v;bm=m}}return bm}
 
+// ---- Textos
 const isAI=p=>mode==='ai'&&p===1;
-function names(){$('n0').textContent=mode==='ai'?'Tu':'Blanques';$('n1').textContent=mode==='ai'?'IA':'Negres';$('lvl').style.display=mode==='ai'?'':'none';$('s0').textContent=score[0];$('s1').textContent=score[1]}
-const pname=p=>mode==='ai'?(p===0?'Tu':'La IA'):(p===0?'Blanques':'Negres');
-
-function draw(){const b=$('board');const targets=new Map(),movers=new Map();
-  if(S.moves.length&&!isAI(S.turn))for(const m of S.moves){movers.set(m.from,m);}
-  if(sel){targets.set(sel.to,1)}
-  let h='';
-  for(let r=0;r<8;r++)for(let c=0;c<3;c++){
-    const gap=c!==1&&(r===4||r===5);
-    if(gap){const p=c===2?0:1;const home=r===4;const n=S.pos[p].filter(x=>home?x===0:x===15).length;
-      const can=home&&p===S.turn&&movers.has(0);const tgt=!home&&p===S.turn&&sel&&sel.to===15;
-      h+=`<div class="cell gap"><div class="pile${can?' can':''}${tgt?' tgt':''}" data-p="${p}" data-pos="${home?0:15}" ${can?'tabindex="0" role="button"':''} aria-label="${home?'Fitxes per entrar':'Fitxes sortides'}: ${n}">
-      <span>${home?'Inici':'Fora'}</span><b>${n}</b><div class="stk">${Array(n).fill(`<i class="c${p}"></i>`).join('')}</div></div></div>`;continue}
-    let pc='',can=false,isT=false,pos=-1,own=-1;
-    for(const p of[0,1])S.pos[p].forEach(x=>{if(x>=1&&x<=14){const[rr,cc]=cellOf(p,x);if(rr===r&&cc===c){pc=`<span class="pc p${p}"></span>`;own=p;pos=x}}});
-    if(own===S.turn&&movers.has(pos))can=true;
-    if(sel){const[rr,cc]=cellOf(S.turn,sel.to);if(sel.to<15&&rr===r&&cc===c)isT=true}
-    h+=`<div class="cell${can?' can':''}${isT?' tgt':''}" ${can?`tabindex="0" role="button" data-p="${own}" data-pos="${pos}"`:''}>${patFor(r,c)}${pc}</div>`}
-  b.innerHTML=h;
-  $('who0').classList.toggle('on',S.turn===0&&!S.over);$('who1').classList.toggle('on',S.turn===1&&!S.over);
-  $('roll').disabled=busy||S.roll!==null||S.over||isAI(S.turn);
-  drawDice()}
-function drawDice(){const d=S.dice.length?S.dice:[0,0,0,0];
-  $('dice').innerHTML=d.map(v=>`<svg viewBox="0 0 40 36"><polygon points="20,2 38,34 2,34" fill="#efe4cb" stroke="#8a7a5a" stroke-width="1.5"/><polygon points="20,2 26,13 14,13" fill="${S.dice.length&&v?'#1f3f8f':'#d9c9a3'}"/><line x1="20" y1="2" x2="20" y2="34" stroke="#c4b48f" stroke-width="1"/></svg>`).join('');
-  $('sum').textContent=S.roll===null?'–':S.roll}
+const who=p=>mode==='ai'?p:2;                       // 0 = tu, 1 = la IA, 2 = blanques o negres
+const side=p=>p===0?'blanques':'negres';
+const T={
+  start:()=>mode==='ai'?'Comences tu: tira els daus.':'Comencen les blanques: tireu els daus.',
+  turn:p=>mode==='ai'?'Et toca: tira els daus.':`Torn de les ${side(p)}: tireu els daus.`,
+  zero:p=>['Has tret un 0 i perds el torn.','La IA ha tret un 0 i perd el torn.',`Les ${side(p)} han tret un 0 i perden el torn.`][who(p)],
+  stuck:p=>['No pots moure cap fitxa i perds el torn.','La IA no pot moure cap fitxa.',`Les ${side(p)} no poden moure cap fitxa.`][who(p)],
+  cap:p=>['Captures una fitxa!','La IA et captura una fitxa!',`Les ${side(p)} capturen una fitxa!`][who(p)],
+  home:p=>['Portes una fitxa a la meta.','La IA porta una fitxa a la meta.',`Les ${side(p)} porten una fitxa a la meta.`][who(p)]};
 const msg=t=>$('msg').textContent=t;
-const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const pause=ms=>new Promise(r=>setTimeout(r,ms));
+const anim=ms=>RM.matches?Promise.resolve():pause(ms);
+function names(){$('n0').textContent=mode==='ai'?'Tu':'Blanques';$('n1').textContent=mode==='ai'?'IA':'Negres';$('s0').textContent=score[0];$('s1').textContent=score[1]}
 
-async function doRoll(){if(busy||S.roll!==null||S.over)return;busy=true;
-  S.dice=[0,0,0,0].map(()=>Math.random()<.5?1:0);S.roll=S.dice.reduce((a,b)=>a+b,0);
-  $('dice').classList.remove('roll');void $('dice').offsetWidth;$('dice').classList.add('roll');
-  S.moves=legal(S,S.turn,S.roll);sel=null;draw();
-  if(!S.moves.length){msg(S.roll===0?`${pname(S.turn)}: un 0, torn perdut.`:`${pname(S.turn)} no pot moure.`);await wait(1100);busy=false;next(false);return}
+// ---- El tauler es construeix un sol cop; després només es mouen les fitxes
+const board=$('board'),V=[[],[]];let tgt;
+function build(){const blocks=[[1,5,1,4],[5,7,2,3],[7,9,1,4]];let h='';
+  for(let L=0;L<5;L++)for(const[r1,r2,c1,c2]of blocks)h+=`<i class="b b${L}" style="--r1:${r1};--r2:${r2};--c1:${c1};--c2:${c2}"></i>`;
+  for(let r=0;r<8;r++)for(let c=0;c<3;c++){if(c!==1&&(r===4||r===5))continue;const k=r*3+c;
+    h+=`<div class="cell" id="c${r}${c}" style="--r1:${r+1};--c1:${c+1};--bx:${-(k*53%220)}px;--by:${-(k*97%220)}px;--tone:rgba(150,104,40,${(k*7%5*.024).toFixed(3)})">${motif(r,c)}</div>`}
+  for(const p of[1,0])for(const e of[0,1])h+=`<div class="spot s${p}${e?' end':''}" id="sp${p}${e}" style="--r1:${5+e};--c1:${p?1:3}"><span class="lbl"><span>${e?'Meta':'Inici'}</span><b id="ct${p}${e}">${e?0:7}</b></span></div>`;
+  for(const p of[1,0])for(let i=0;i<7;i++)h+=`<button class="at pc p${p}" type="button" data-p="${p}" data-i="${i}"><span class="d"></span></button>`;
+  h+='<button class="at tgt" type="button" id="tgt" hidden></button>';
+  board.innerHTML=h;
+  board.querySelectorAll('.pc').forEach(el=>{const p=+el.dataset.p;V[p][+el.dataset.i]={el,p,pos:0,seq:0,k:0}});
+  tgt=$('tgt');$('wros').innerHTML=rosette()}
+function place(o){const[r,c]=cellOf(o.p,o.pos),e=o.el;e.style.setProperty('--r',r);e.style.setProperty('--c',c);e.classList.toggle('st',o.pos===0||o.pos===15);e.classList.toggle('en',o.pos===15)}
+function restack(){for(const p of[0,1]){for(const pos of[0,15])V[p].filter(o=>o.pos===pos).sort((a,b)=>a.seq-b.seq).forEach((o,k)=>{o.k=k;o.el.style.setProperty('--k',k);o.el.style.zIndex=10+k});
+  for(const o of V[p])if(o.pos>0&&o.pos<15){o.k=0;o.el.style.setProperty('--k',0);o.el.style.zIndex=20}}}
+const where=pos=>pos===0?'per entrar':pos===15?'a la meta':'a la casella '+pos;
+function ui(){const human=!isAI(S.turn)&&!S.over&&!busy&&S.shown,mv=new Map(human?S.moves.map(m=>[m.from,m]):[]);
+  for(const p of[0,1]){const n0=V[p].filter(o=>o.pos===0).length;
+    for(const o of V[p]){const m=p===S.turn&&(o.pos!==0||o.k===n0-1)?mv.get(o.pos):null,e=o.el;
+      e.classList.toggle('can',!!m);e.classList.toggle('sel',!!m&&!!sel&&sel.from===o.pos);e.tabIndex=m?0:-1;
+      e.setAttribute('aria-label',`Fitxa ${p?'negra':'blanca'} ${where(o.pos)}`+(m?`. Es pot moure ${where(m.to)}${m.cap>=0?' i captura':''}.`:''))}
+    $('ct'+p+'0').textContent=n0;$('ct'+p+'1').textContent=V[p].filter(o=>o.pos===15).length}
+  target();
+  $('who0').classList.toggle('on',S.turn===0&&!S.over);$('who1').classList.toggle('on',S.turn===1&&!S.over);
+  const b=$('roll');b.disabled=busy||S.roll!==null||S.over||isAI(S.turn);
+  b.textContent=S.over?'Partida acabada':isAI(S.turn)?'Torn de la IA':S.roll===null||!S.shown?'Tira els daus':S.moves.length?'Mou una fitxa':'Sense moviment'}
+function target(){const m=busy||S.over?null:sel||hov;for(const p of[0,1])$('sp'+p+'1').classList.toggle('goal',!!m&&m.to===15&&p===S.turn);
+  if(!m){tgt.hidden=true;return}const[r,c]=cellOf(S.turn,m.to);
+  tgt.className='at tgt p'+S.turn+(m.to===15?' st en':'')+(m.cap>=0?' cap':'')+(sel?'':' pre');
+  tgt.style.setProperty('--r',r);tgt.style.setProperty('--c',c);tgt.tabIndex=sel?0:-1;
+  tgt.setAttribute('aria-label',`Mou la fitxa ${where(m.to)}${m.cap>=0?' i captura':''}`);tgt.hidden=false}
+
+// ---- Daus: tetraedres vistos des de dalt. Cada dau té 2 puntes marcades de 4; compta la que queda amunt.
+const die=(up,b)=>`<svg class="die" viewBox="0 0 60 54" aria-hidden="true"><polygon class="f1" points="30,3 3,50 30,34.4"/><polygon class="f2" points="30,3 57,50 30,34.4"/><polygon class="f3" points="3,50 57,50 30,34.4"/><path class="ed" d="M30 3L3 50H57ZM30 3V34.4M3 50L30 34.4L57 50"/>${b[0]?'<polygon class="bt" points="30,3 24.6,12.4 30,9.3 35.4,12.4"/>':''}${b[1]?'<polygon class="bt" points="3,50 8.4,40.6 8.4,46.9 13.8,50"/>':''}${b[2]?'<polygon class="bt" points="57,50 51.6,40.6 51.6,46.9 46.2,50"/>':''}${up?'<polygon class="tp" points="30,25.6 22.4,38.8 37.6,38.8"/><path class="ed" d="M30 34.4V25.6M30 34.4L22.4 38.8M30 34.4L37.6 38.8"/>':''}</svg>`;
+function dice(vals,thrown){const el=$('dice');el.classList.remove('roll','old');
+  el.innerHTML=vals.map((v,i)=>{const n=v?1:2,b=[0,0,0];let left=n,j=thrown?Math.floor(Math.random()*3):i%3;while(left--){b[j%3]=1;j++}
+    const a=thrown?Math.round(Math.random()*3)*120+Math.round(Math.random()*30-15):0,x=thrown?Math.round(Math.random()*4-2):0,y=thrown?Math.round(Math.random()*6-3):0;
+    return`<span class="dw" data-v="${v}" style="--a:${a}deg;--x:${x}px;--y:${y}px">${die(v,b)}</span>`}).join('');
+  if(thrown&&!RM.matches){void el.offsetWidth;el.classList.add('roll')}}
+function reveal(){$('dice').querySelectorAll('.dw').forEach(d=>d.classList.toggle('hit',d.dataset.v==='1'));
+  const s=$('sum');s.textContent=S.roll;s.classList.remove('old','pop');void s.offsetWidth;s.classList.add('pop');
+  $('dice').setAttribute('aria-label',`Daus: ${S.roll} de 4 puntes marcades amunt`)}
+function bloom(pos,p){const[r,c]=cellOf(p,pos),el=$('c'+r+c);if(!el||RM.matches)return;el.classList.remove('bloom');void el.offsetWidth;el.classList.add('bloom')}
+
+// ---- Partida. «ep» canvia a cada partida nova: tot el que esperava de l'anterior s'atura.
+async function doRoll(){if(busy||S.roll!==null||S.over)return;const e=ep,p=S.turn;busy=true;
+  const d=[0,0,0,0].map(()=>Math.random()<.5?1:0);S.dice=d;S.roll=d[0]+d[1]+d[2]+d[3];S.shown=false;sel=hov=null;
+  $('sum').textContent='';dice(d,true);ui();
+  await anim(600);if(e!==ep)return;
+  S.shown=true;reveal();S.moves=legal(S,p,S.roll);
+  if(!S.moves.length){msg(S.roll===0?T.zero(p):T.stuck(p));ui();await pause(1400);if(e!==ep)return;busy=false;next(false,false);return}
+  if(isAI(p)){msg('La IA pensa…');ui();await pause(650);if(e!==ep)return;busy=false;move(choose(S,p,S.moves));return}
   busy=false;
-  if(isAI(S.turn)){msg('La IA pensa…');await wait(650);move(choose(S,S.turn,S.moves))}
-  else{msg(S.moves.length===1?'Toca la fitxa ressaltada.':'Tria quina fitxa vols moure.');draw()}}
-function move(m){const p=S.turn;const n=apply(S,p,m);S.pos=n.pos;sel=null;
-  let t='';if(m.cap>=0)t=`${pname(p)} captura una fitxa! `;if(m.to===15)t+=`${pname(p)} treu una fitxa. `;
-  if(S.pos[p].every(x=>x===15)){S.over=true;S.roll=null;S.moves=[];score[p]++;save();names();draw();
-    $('wt').textContent=mode==='ai'?(p===0?'Has guanyat!':'Guanya la IA'):`Guanyen les ${p===0?'blanques':'negres'}!`;
-    $('wp').textContent=`Marcador: ${pname(0)} ${score[0]} – ${score[1]} ${pname(1)}`;$('win').classList.add('on');return}
-  const extra=ROS.has(m.to);if(extra)t+='Roseta: torna a tirar.';msg(t);next(extra)}
-async function next(extra){S.roll=null;S.moves=[];if(!extra)S.turn=1-S.turn;draw();
-  if(isAI(S.turn)){busy=true;await wait(700);busy=false;doRoll()}
-  else if(!$('msg').textContent||!extra)setTimeout(()=>{if(!S.over&&S.roll===null&&!isAI(S.turn))msg(`Torn de: ${pname(S.turn)}. Tira els daus.`)},extra?0:900)}
-function pick(el){if(!el||busy||S.roll===null||isAI(S.turn))return;const pos=+el.dataset.pos;const m=S.moves.find(x=>x.from===pos);if(!m)return;
-  if(sel&&sel.from===pos){move(m);return}sel=m;draw();msg('Toca-la un altre cop per moure-la (la casella de destí és la marcada).')}
-$('board').addEventListener('click',e=>pick(e.target.closest('[data-pos]')));
-$('board').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(e.target.closest('[data-pos]'))}});
+  if(S.moves.length===1){sel=S.moves[0];msg('Només pots moure una fitxa. Toca-la, o toca el lloc marcat.')}else msg('Tria quina fitxa vols moure.');
+  ui()}
+async function move(m){if(busy||S.over)return;const e=ep,p=S.turn;busy=true;sel=hov=null;
+  const o=m.from===0?V[p].filter(q=>q.pos===0).sort((a,b)=>b.seq-a.seq)[0]:V[p].find(q=>q.pos===m.from),el=o.el;
+  S.moves=[];ui();
+  el.classList.add('mv');el.style.zIndex=60;el.style.setProperty('--k',0);
+  for(let x=m.from+1;x<=m.to;x++){o.pos=x;if(x===15){o.seq=++seq;el.style.setProperty('--k',V[p].filter(q=>q.pos===15).length-1)}
+    place(o);await anim(x===1?230:150);if(e!==ep)return}
+  el.classList.remove('mv');
+  if(m.cap>=0){const v=V[1-p].find(q=>q.pos===m.to);
+    v.el.classList.add('hit');await anim(260);if(e!==ep)return;v.el.classList.remove('hit');
+    v.pos=0;v.seq=++seq;v.el.classList.add('mv');v.el.style.zIndex=55;v.el.style.setProperty('--k',V[1-p].filter(q=>q.pos===0).length-1);place(v);
+    await anim(400);if(e!==ep)return;v.el.classList.remove('mv')}
+  S.pos=apply(S,p,m).pos;restack();
+  let t='';if(m.cap>=0)t=T.cap(p)+' ';if(m.to===15)t+=T.home(p)+' ';
+  if(S.pos[p].every(x=>x===15)){S.over=true;S.roll=null;S.shown=false;score[p]++;save();names();busy=false;ui();
+    $('wt').textContent=mode==='ai'?(p===0?'Has guanyat!':'Guanya la IA'):`Guanyen les ${side(p)}!`;
+    $('wp').textContent=`Marcador: ${$('n1').textContent} ${score[1]} – ${score[0]} ${$('n0').textContent}`;
+    await pause(RM.matches?0:350);if(e!==ep)return;openDlg('win');return}
+  const extra=ROS.has(m.to);if(extra){t+='Roseta: tirada extra.';bloom(m.to,p)}
+  t=t.trim();if(t)msg(t);busy=false;next(extra,!!t)}
+// «said»: ja hi ha un missatge a la vista (captura, meta, roseta) i cal deixar-lo llegir abans de l'avís de torn
+async function next(extra,said){const e=ep;S.roll=null;S.shown=false;S.moves=[];sel=hov=null;if(!extra)S.turn=1-S.turn;
+  $('dice').classList.add('old');$('sum').classList.add('old');const t=S.turn;
+  if(isAI(t)){if(!said)msg('Torn de la IA.');busy=true;ui();await pause(extra?650:850);if(e!==ep)return;busy=false;doRoll();return}
+  ui();if(extra)return;
+  if(said){await pause(1100);if(e!==ep||S.turn!==t||S.roll!==null||S.over)return}
+  msg(T.turn(t))}
+function pick(pos){if(busy||S.roll===null||!S.shown||S.over||isAI(S.turn))return;const m=S.moves.find(x=>x.from===pos);if(!m)return;
+  if(sel&&sel.from===pos){move(m);return}sel=m;hov=null;ui();msg('Toca el lloc marcat, o la fitxa un altre cop, per moure-la.')}
+function newGame(){ep++;S=fresh();sel=hov=null;busy=false;seq=7;closeDlg('win');
+  V.forEach(a=>a.forEach((o,i)=>{o.pos=0;o.seq=7-i;o.el.classList.remove('mv','hit');place(o)}));restack();
+  board.querySelectorAll('.bloom').forEach(c=>c.classList.remove('bloom'));
+  names();dice([0,0,0,0],false);$('dice').setAttribute('aria-label','Daus: encara no s’han tirat');const s=$('sum');s.textContent='–';s.classList.remove('old','pop');
+  ui();msg(T.start())}
+
+// ---- Tocs i ratolí
+board.addEventListener('click',e=>{if(e.target.closest('.tgt')){if(sel)move(sel);return}
+  const b=e.target.closest('.pc');if(b&&+b.dataset.p===S.turn)pick(V[S.turn][+b.dataset.i].pos)});
+const hover=e=>{if(e.pointerType!=='mouse'||sel||busy)return;const b=e.type==='pointerover'&&e.target.closest('.pc.can');
+  const m=b?S.moves.find(x=>x.from===V[S.turn][+b.dataset.i].pos)||null:null;if(m!==hov){hov=m;target()}};
+board.addEventListener('pointerover',hover);board.addEventListener('pointerout',hover);
 $('roll').addEventListener('click',doRoll);
-function newGame(){S=fresh();sel=null;busy=false;$('win').classList.remove('on');names();draw();msg(mode==='ai'?'Comences tu: tira els daus.':'Comencen les blanques: tireu els daus.')}
-$('newg').addEventListener('click',newGame);$('again').addEventListener('click',newGame);
-$('mode').addEventListener('change',e=>{mode=e.target.value;score=[0,0];save();newGame()});
-$('lvl').addEventListener('change',e=>{lvl=+e.target.value;save()});
-$('rulesb').addEventListener('click',()=>$('rules').classList.add('on'));$('rclose').addEventListener('click',()=>$('rules').classList.remove('on'));
-const bw=$('bwrap'),bd=$('board');
-const fit=()=>{const W=bw.clientWidth,H=bw.clientHeight;if(!W||!H)return;
-  const s=Math.max(28,Math.floor(Math.min((W-12-8)/3,(H-12-28)/8,90)));
-  bd.style.setProperty('--s',s+'px');bd.classList.toggle('sm',s<50)};
-const ro=new ResizeObserver(fit);ro.observe(bw);fit();
-newGame();
+
+// ---- Finestres: regles, opcions i final de partida
+let back=null;
+function openDlg(id){const d=$(id);if(d.classList.contains('on'))return;back=document.activeElement;d.classList.add('on');$('wrap').inert=true;
+  const f=d.querySelector('[data-focus]');if(f)f.focus({preventScroll:true})}
+function closeDlg(id){const d=$(id);if(!d.classList.contains('on'))return;d.classList.remove('on');$('wrap').inert=false;
+  if(back&&back.isConnected)back.focus({preventScroll:true});back=null}
+for(const id of['rules','opts']){const d=$(id);d.addEventListener('keydown',e=>{if(e.key==='Escape')closeDlg(id)});d.addEventListener('click',e=>{if(e.target===d)closeDlg(id)})}
+// Esquema del camí, dibuixat amb la mateixa orientació que el tauler que es veu
+function diagram(v){const C=26,U=29,M=12,cx=(r,c)=>M+(v?c:r)*U+C/2,cy=(r,c)=>M+(v?r:c)*U+C/2,W=2*M+(v?3:8)*U-3,H=2*M+(v?8:3)*U-3;
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Esquema del tauler: el teu camí entra pel teu carril, recorre el carril central i torna al teu carril fins a la meta">`;
+  for(let r=0;r<8;r++)for(let c=0;c<3;c++){if(c!==1&&(r===4||r===5))continue;const ro=kind(r,c)===rosette,x=cx(r,c),y=cy(r,c);
+    s+=`<rect class="${ro?'dr':'dc'}" x="${x-C/2}" y="${y-C/2}" width="${C}" height="${C}" rx="2.5"/>`+(ro?`<circle class="dp" cx="${x}" cy="${y}" r="5.5"/>`:'')}
+  for(const p of[1,0]){const off=p?-3.2:3.2,pts=[];for(let i=0;i<=15;i++){const[r,c]=cellOf(p,i);pts.push([cx(r,c)+(v?off:0),cy(r,c)+(v?0:off)])}
+    const a=pts[14],b=pts[15],dx=Math.sign(b[0]-a[0]),dy=Math.sign(b[1]-a[1]),tip=[b[0]+dx*2,b[1]+dy*2],q=5;
+    s+=`<polyline class="p${p}l" points="${pts.map(t=>t.join(',')).join(' ')}"/><circle cx="${pts[0][0]}" cy="${pts[0][1]}" r="3.6" fill="${p?'#a8402b':'#16286b'}"/>`+
+      `<path fill="${p?'#a8402b':'#16286b'}" d="M${tip[0]+dx*q} ${tip[1]+dy*q}L${tip[0]-dy*q-dx*2} ${tip[1]-dx*q-dy*2}L${tip[0]+dy*q-dx*2} ${tip[1]+dx*q-dy*2}Z"/>`}
+  return s+'</svg>'}
+$('rulesb').addEventListener('click',()=>{const f=$('dia');f.className='dia'+(vert?' v':'');f.innerHTML=diagram(vert);openDlg('rules')});
+$('rclose').addEventListener('click',()=>closeDlg('rules'));
+function setBg(v){bg=v;document.documentElement.dataset.bg=v;const m=document.querySelector('meta[name=theme-color]');if(m)m.content={lapis:'#0f1c52',sorra:'#d6bd8d',noguera:'#2e1c10'}[v]}
+function syncOpts(){$('m-'+mode).checked=true;$('l-'+lvl).checked=true;$('b-'+bg).checked=true;$('lvlfs').hidden=mode!=='ai'}
+$('optb').addEventListener('click',()=>{syncOpts();openDlg('opts')});
+$('oclose').addEventListener('click',()=>closeDlg('opts'));
+$('opts').addEventListener('change',e=>{const t=e.target;
+  if(t.name==='mode'){mode=t.value;score=[0,0];save();syncOpts();newGame()}
+  else if(t.name==='lvl'){lvl=+t.value;save()}
+  else if(t.name==='bg'){setBg(t.value);save()}});
+// «Nova partida»: si n'hi ha una a mitges, cal tocar dues vegades perquè no es perdi per un toc sense voler
+let arm=0;const ARM='Toca el botó un altre cop per deixar aquesta partida i començar-ne una de nova.';
+$('newb').addEventListener('click',()=>{const b=$('newb'),mid=!S.over&&(S.roll!==null||S.pos.some(a=>a.some(x=>x>0)));
+  if(mid&&!arm){const prev=$('msg').textContent;b.classList.add('arm');msg(ARM);
+    arm=setTimeout(()=>{arm=0;b.classList.remove('arm');if($('msg').textContent===ARM)msg(prev)},4000);return}
+  clearTimeout(arm);arm=0;b.classList.remove('arm');newGame()});
+$('again').addEventListener('click',newGame);
+
+// ---- Mida i orientació: es prova dret i apaïsat i es tria on la casella surt més gran
+const bw=$('bwrap');
+const geo=s=>{const g=Math.max(3,Math.round(s*.06)),t=Math.max(3,Math.round(s*.075)),w=Math.max(4,Math.round(s*.09));return{g,f4:g,f3:g+2,f2:g+2+t,f1:g+2+t+w}};
+function fit(){const W=bw.clientWidth,H=bw.clientHeight;if(W<40||H<40)return;let best=null;
+  for(const h of[0,1])for(let s=128;s>=22;s--){const q=geo(s),a=h?8:3,b=h?3:8;
+    const w=a*s+(a-1)*q.g+2*(h?q.f1:Math.max(q.f1,s<40?34:62)),t=b*s+(b-1)*q.g+2*(h?Math.max(q.f1,s*.55+34):q.f1);
+    if(w<=W&&t<=H){if(!best||s>best.s)best={s,h,q};break}}
+  if(!best)best={s:22,h:W>H?1:0,q:geo(22)};const{s,h,q}=best,st=board.style;vert=!h;
+  st.setProperty('--s',s+'px');st.setProperty('--g',q.g+'px');for(const k of['f1','f2','f3','f4'])st.setProperty('--'+k,q[k]+'px');
+  board.classList.toggle('h',!!h);board.classList.toggle('sm',s<40)}
+build();setBg(bg);fit();new ResizeObserver(fit).observe(bw);newGame();
 }
 </script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
