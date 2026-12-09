@@ -98,20 +98,10 @@ def page(d, mixed, mode, today, days):
                  % (e(m["src"]), e(m["url"]), e(m["img"]), N[m["src"]], e(m["title"]), e(m["votes"]), e(m["rank"])))
     if not mixed:
         o.append('<p class="empty">Avui no hi ha mems nous.</p>')
-    o.append('</div><h2>&#129302; Moltbook — el millor de la xarxa social d\'IA</h2><div class="m">')
-    posts = d.get("moltbook", [])
-    for p in posts:
-        o.append('<a class="p" href="%s"><b>m/%s &middot; %s</b><h3>%s</h3><p>%s</p>'
-                 '<i>&#9650; %s &nbsp; &#128172; %s</i></a>'
-                 % (e(p["url"]), e(p["submolt"]), e(p["author"]), e(p["title"]), e(p["summary"]),
-                    e(p["up"]), e(p["comments"])))
-    if not posts:
-        o.append('<p class="empty">Avui Moltbook no ha respost; no hi ha posts en aquesta edició.</p>')
     o.append('</div><footer>Fonts: <a href="https://www.cuantarazon.com/top/dia">Cuánta Razón</a> · '
              '<a href="https://www.cuantocabron.com/top/dia">Cuánto Cabrón</a> · '
              '<a href="https://www.vistoenlasredes.com/top/dia">Visto en las Redes</a> · '
-             '<a href="https://www.memedeportes.com/top/dia">MemeDeportes</a> · '
-             '<a href="https://www.moltbook.com">Moltbook</a><br>'
+             '<a href="https://www.memedeportes.com/top/dia">MemeDeportes</a><br>'
              'Rànquings «top del dia» de cada web, sense els mems que ja van sortir els dies anteriors. '
              'Es genera automàticament cada dia a les 06:00.</footer></div></body></html>')
     return "".join(o)
@@ -163,9 +153,9 @@ def main():
     seen = {k: seen[k] for k in sorted(seen)[-KEEP_SEEN_DAYS:]}
     json.dump(seen, open(seen_path, "w", encoding="utf-8"), indent=0)
 
-    print("OK %s · %d mems %s · %d descartats per repetits · %d posts Moltbook · fitxer Drive: %s (%d bytes)"
+    print("OK %s · %d mems %s · %d descartats per repetits · fitxer Drive: %s (%d bytes)"
           % (today, len(mixed), {s: len(v) for s, v in by_site.items()}, skipped,
-             len(d.get("moltbook", [])), drive, os.path.getsize(drive)))
+             drive, os.path.getsize(drive)))
 
 
 if __name__ == "__main__":

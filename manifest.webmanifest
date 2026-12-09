@@ -1,7 +1,7 @@
 {
   "name": "Recull diari de mems",
   "short_name": "Mems",
-  "description": "El millor de cada dia de Cuánta Razón, Cuánto Cabrón, Visto en las Redes, MemeDeportes i Moltbook",
+  "description": "El millor de cada dia de Cuánta Razón, Cuánto Cabrón, Visto en las Redes i MemeDeportes",
   "lang": "ca",
   "start_url": "./",
   "scope": "./",
