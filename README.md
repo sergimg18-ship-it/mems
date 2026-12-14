@@ -9,3 +9,8 @@ Cada dia de l'arxiu té dos fitxers: `arxiu/AAAA-MM-DD.json` (les dades) i `arxi
 
 El disseny (CSS, SVG i JS) és dins de `build.py`. Després de tocar-lo, `python3 build.py --restyle`
 l'aplica a totes les pàgines sense tocar `seen.json`.
+
+Les icones (`icon-v2-192.png`, `icon-v2-512.png` i `icon-v2-maskable-512.png`) surten d'`icona.svg`: la
+bafarada rosa amb les ulleres de broma de la capçalera. La «maskable» és el mateix dibuix al 74 % i
+centrat. Si es tornen a canviar, cal donar-los un nom nou perquè els mòbils que tenen l'app
+instal·lada se n'adonin.

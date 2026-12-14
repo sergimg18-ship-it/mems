@@ -336,8 +336,8 @@ def page(d, mode, cur, days, older=None, newer=None):
          '<meta name="theme-color" content="#fbf5f8" media="(prefers-color-scheme:light)">']
     if pre is not None:
         o.append('<link rel="manifest" href="%smanifest.webmanifest">'
-                 '<link rel="icon" href="%sicon-192.png">'
-                 '<link rel="apple-touch-icon" href="%sicon-192.png">' % (pre, pre, pre))
+                 '<link rel="icon" href="%sicon-v2-192.png">'
+                 '<link rel="apple-touch-icon" href="%sicon-v2-192.png">' % (pre, pre, pre))
     o.append('<link rel="preconnect" href="https://fonts.googleapis.com">'
              '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
              '<link rel="preconnect" href="https://statics.memondo.com">'
