@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mems — 31/12/2026</title><meta name="color-scheme" content="dark light"><meta name="theme-color" content="#12101a" media="(prefers-color-scheme:dark)"><meta name="theme-color" content="#fbf5f8" media="(prefers-color-scheme:light)"><link rel="manifest" href="../manifest.webmanifest"><link rel="icon" href="../icon-v2-192.png"><link rel="apple-touch-icon" href="../icon-v2-192.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://statics.memondo.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&amp;family=Figtree:wght@400..800&amp;display=swap"><script>document.documentElement.className='js';function _i(c){return function(e){var t=e.target;if(t&&t.tagName==='IMG'&&t.parentNode&&t.parentNode.classList)t.parentNode.classList.add(c)}}document.addEventListener('load',_i('ok'),true);document.addEventListener('error',_i('ko'),true);</script><style>
+/* Mems. La bafarada rosa i les ulleres de broma fan de capçalera; la resta és fosca i
+   quieta perquè manin els mems. Groc = el que està triat. Un color per web. */
+:root{
+--nit:#12101a;--halo:#2b1d47;--card:#1c1828;--card2:#272137;--linia:#2f2943;
+--text:#f5f1ff;--suau:#a9a2be;--tinta:#17121f;--sol:#ffd84d;--esp:#ffe98a;
+--cr:#ffd84d;--cc:#ff8a5c;--vef:#62c4ff;--mmd:#66e3a4;
+--cr-t:var(--cr);--cc-t:var(--cc);--vef-t:var(--vef);--mmd-t:var(--mmd);
+--ombra:0 0 0 transparent;
+--display:"Bricolage Grotesque","Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+--cos:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+color-scheme:dark}
+@media(prefers-color-scheme:light){:root{
+--nit:#fbf5f8;--halo:#ffd9e6;--card:#fff;--card2:#f4ebf1;--linia:#eadde6;
+--text:#1b1626;--suau:#6d6480;--esp:#f0b400;
+--cr-t:#8a5a00;--cc-t:#bd4119;--vef-t:#0a70aa;--mmd-t:#0a7a46;
+--ombra:0 1px 2px rgba(70,25,60,.05),0 14px 28px -22px rgba(70,25,60,.35);
+color-scheme:light}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{position:relative;margin:0;background:var(--nit);color:var(--text);font:400 16px/1.45 var(--cos);
+-webkit-font-smoothing:antialiased;overflow-x:clip}
+body::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;height:300px;pointer-events:none;
+background:radial-gradient(78% 150px at 50% 140px,var(--halo),transparent)}
+.defs{position:absolute;width:0;height:0}
+.w{max-width:1120px;margin:0 auto;padding:14px 16px 84px}
+.cr{--c:var(--cr);--ct:var(--cr-t)}.cc{--c:var(--cc);--ct:var(--cc-t)}
+.vef{--c:var(--vef);--ct:var(--vef-t)}.mmd{--c:var(--mmd);--ct:var(--mmd-t)}
+
+/* capçalera */
+.cap{padding-top:24px}
+.bafarada{position:relative;isolation:isolate;max-width:460px;padding:16px 20px 19px;color:#fff}
+.forma{position:absolute;inset:0;z-index:-1;transform:rotate(-2.4deg)}
+.forma::before{content:"";position:absolute;inset:0;border-radius:30px;
+background:linear-gradient(118deg,#ef6388,#d94a88 55%,#bf3a8b);
+box-shadow:0 22px 44px -20px rgba(237,97,134,.7),inset 0 1px 0 rgba(255,255,255,.3)}
+.forma::after{content:"";position:absolute;right:56px;bottom:-15px;width:34px;height:26px;background:#c63f8a;
+clip-path:polygon(0 0,100% 0,78% 100%)}
+h1{margin:0;font:800 50px/.92 var(--display);letter-spacing:-.03em;text-shadow:0 2px 0 rgba(120,20,75,.28)}
+.dia{margin:7px 0 0;font:600 19px/1.2 var(--display);letter-spacing:-.01em;text-shadow:0 1px 0 rgba(120,20,75,.3)}
+.dia::first-letter{text-transform:uppercase}
+.broma{position:absolute;right:6px;top:-30px;width:106px;height:106px;transform:rotate(8deg);
+filter:drop-shadow(0 10px 14px rgba(70,10,45,.45))}
+.esp{position:absolute;fill:var(--esp)}
+.e1{right:116px;top:-13px;width:18px;height:18px}
+.e2{left:-5px;bottom:-13px;width:12px;height:12px}
+.sub{max-width:250px;margin:15px 0 0 4px;font-size:13.5px;line-height:1.45;color:var(--suau);text-wrap:balance}
+
+/* tira de dies */
+.dies{display:flex;gap:8px;margin:14px -16px 0;padding:2px 16px 6px;overflow-x:auto;scrollbar-width:none}
+.dies::-webkit-scrollbar{display:none}
+.dies a{flex:none;display:grid;justify-items:center;align-content:center;gap:5px;width:52px;height:60px;
+border:1px solid var(--linia);border-radius:18px;background:var(--card);color:var(--text);text-decoration:none;
+box-shadow:var(--ombra);-webkit-tap-highlight-color:transparent}
+.dies small{font:700 10.5px/1 var(--cos);letter-spacing:.07em;text-transform:uppercase;color:var(--suau)}
+.dies b{font:700 21px/1 var(--display)}
+.dies a.on{border-color:transparent;background:var(--sol);color:var(--tinta);
+box-shadow:0 10px 22px -10px rgba(255,200,40,.75)}
+.dies a.on small{color:rgba(23,18,31,.7)}
+.dies .mes{flex:none;align-self:center;padding:0 2px;font:700 10.5px/1 var(--cos);letter-spacing:.1em;
+text-transform:uppercase;color:var(--suau)}
+
+/* filtre per web: es queda enganxat a dalt */
+.barra{position:sticky;top:0;z-index:5;margin:6px -16px 0;background:var(--nit);
+background:color-mix(in srgb,var(--nit) 86%,transparent);
+-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5)}
+.barra::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;transform:scaleX(0);
+transform-origin:0 50%;background:linear-gradient(90deg,#ef6388,var(--sol))}
+@supports (animation-timeline:scroll()){.barra::after{animation:avanc linear both;animation-timeline:scroll(root)}}
+@keyframes avanc{to{transform:scaleX(1)}}
+.avall .barra{box-shadow:0 1px 0 var(--linia)}
+.filtres{display:flex;gap:8px;padding:10px 16px;overflow-x:auto;scrollbar-width:none}
+.filtres::-webkit-scrollbar{display:none}
+.filtres label{position:relative;flex:none;display:inline-flex;align-items:center;gap:7px;height:36px;
+padding:0 13px 0 11px;border:1px solid var(--linia);border-radius:999px;background:var(--card);
+font:600 13.5px/1 var(--cos);color:var(--text);cursor:pointer;-webkit-user-select:none;user-select:none;
+-webkit-tap-highlight-color:transparent}
+.filtres label::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c)}
+.filtres .tots::before{background:conic-gradient(var(--cr) 0 25%,var(--cc) 0 50%,var(--mmd) 0 75%,var(--vef) 0)}
+.filtres input{position:absolute;left:0;top:0;width:1px;height:1px;margin:0;opacity:0;pointer-events:none}
+.filtres i{font-style:normal;color:var(--suau);font-variant-numeric:tabular-nums}
+.filtres label:has(:checked){border-color:transparent;background:var(--c);color:var(--tinta)}
+.filtres label:has(:checked)::before{background:var(--tinta)}
+.filtres label:has(:checked) i{color:rgba(23,18,31,.68)}
+.filtres .tots:has(:checked){background:var(--text);color:var(--nit)}
+.filtres .tots:has(:checked)::before{background:conic-gradient(var(--cr) 0 25%,var(--cc) 0 50%,var(--mmd) 0 75%,var(--vef) 0)}
+.filtres .tots:has(:checked) i{color:inherit;opacity:.65}
+.filtres label:has(:focus-visible){outline:2px solid var(--text);outline-offset:2px}
+.w:has(.filtres .cr :checked) .g>.c:not(.cr),.w:has(.filtres .cc :checked) .g>.c:not(.cc),
+.w:has(.filtres .vef :checked) .g>.c:not(.vef),.w:has(.filtres .mmd :checked) .g>.c:not(.mmd){display:none}
+
+/* mems */
+.g{display:grid;gap:14px;margin-top:6px}
+.c{display:block;overflow:hidden;border:1px solid var(--linia);border-radius:24px;background:var(--card);
+color:inherit;text-decoration:none;box-shadow:var(--ombra);-webkit-tap-highlight-color:transparent;
+transition:transform .15s,border-color .15s}
+.c:active{transform:scale(.985)}
+.c:focus-visible{outline:2px solid var(--c);outline-offset:3px}
+@media(hover:hover){.c:hover{border-color:color-mix(in srgb,var(--c) 60%,var(--linia))}}
+.im{background:var(--card2)}
+.im img{display:block;width:100%;height:auto}
+.js .im:not(.ok):not(.ko){min-height:210px;
+background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.08) 50%,transparent 65%) 0 0/250% 100% var(--card2);
+animation:lluu 1.3s linear infinite}
+@keyframes lluu{from{background-position:120% 0}to{background-position:-130% 0}}
+.im.ko{display:grid;place-items:center;min-height:120px}
+.im.ko img{display:none}
+.im.ko::after{content:"La imatge no s'ha pogut carregar";font-size:13px;color:var(--suau)}
+.peu{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 12px;padding:13px 16px 16px}
+.n{position:relative;grid-row:1/3;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;
+background:var(--c);color:var(--tinta);font:800 16px/1 var(--display);transform:rotate(-7deg)}
+.n.u::after{content:"";position:absolute;right:-7px;top:-6px;width:14px;height:14px;background:var(--esp);
+clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.f{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0}
+.f b{font:700 12.5px/1.35 var(--cos);letter-spacing:.01em;color:var(--ct)}
+.f i{flex:none;font:600 12.5px/1.35 var(--cos);color:var(--suau);font-variant-numeric:tabular-nums}
+.f i::before{content:"\25B2";margin-right:4px;font-size:.7em;vertical-align:.1em}
+.c h2{grid-column:2;margin:0;font:700 16px/1.3 var(--cos);letter-spacing:-.005em;text-wrap:pretty;
+overflow-wrap:anywhere}
+.buit{margin:6px 4px;color:var(--suau);font-size:14px}
+@media(min-width:700px){.g{display:block;columns:2;column-gap:16px}.c{break-inside:avoid;margin:0 0 16px}}
+@media(min-width:1040px){.g{columns:3}}
+
+/* final de la llista */
+.fi{margin-top:30px;padding:18px;border:1px solid var(--linia);border-radius:24px;background:var(--card);
+box-shadow:var(--ombra)}
+.fi-c{display:flex;align-items:center;gap:14px}
+.fi-c svg{flex:none;width:52px;height:52px;transform:rotate(-8deg)}
+.fi-t{margin:0;font:700 19px/1.2 var(--display);letter-spacing:-.01em}
+.fi-s{margin:3px 0 0;font-size:13.5px;line-height:1.4;color:var(--suau)}
+.salt{display:flex;gap:10px;margin-top:16px}
+.bt{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:6px 14px;
+border:1px solid var(--linia);border-radius:16px;background:transparent;color:var(--text);
+font:700 14.5px/1.2 var(--cos);text-align:center;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.bt.pr{border-color:transparent;background:var(--sol);color:var(--tinta)}
+.bt:active{transform:scale(.98)}
+.bt:focus-visible,.dies a:focus-visible,.amunt:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+
+/* Moltbook: només a les pàgines antigues de l'arxiu que encara en porten */
+.molt{margin-top:30px}
+.molt>h2{margin:0 0 12px;font:700 19px/1.2 var(--display)}
+.m{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.p{display:block;padding:14px 16px;border:1px solid var(--linia);border-radius:18px;background:var(--card);
+color:inherit;text-decoration:none}
+.p b{font-size:11px;letter-spacing:.04em;color:var(--suau)}
+.p h3{margin:5px 0;font:700 15px/1.35 var(--cos)}
+.p p{margin:0;font-size:13.5px;line-height:1.5;color:var(--suau)}
+.p i{display:block;margin-top:8px;font-style:normal;font-size:12px;color:var(--suau)}
+
+footer{margin-top:26px;padding:0 4px;color:var(--suau);font-size:12.5px;line-height:1.6}
+footer a{color:inherit;text-underline-offset:2px}
+
+/* botó per tornar a dalt */
+.amunt{position:fixed;z-index:6;right:14px;bottom:18px;display:grid;place-items:center;width:46px;height:46px;
+padding:0;border:1px solid var(--linia);border-radius:50%;background:var(--card);
+background:color-mix(in srgb,var(--card) 90%,transparent);
+-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:var(--text);cursor:pointer;
+box-shadow:0 12px 26px -12px rgba(0,0,0,.65);opacity:0;transform:translateY(10px) scale(.9);pointer-events:none;
+transition:opacity .2s,transform .2s;-webkit-tap-highlight-color:transparent}
+.amunt[hidden]{display:none}
+.amunt svg{width:20px;height:20px}
+.avall .amunt{opacity:1;transform:none;pointer-events:auto}
+
+@media(prefers-reduced-motion:no-preference){
+.forma{animation:pop .5s cubic-bezier(.2,1.4,.4,1) both}
+.broma{animation:salt .7s .1s cubic-bezier(.2,1.5,.4,1) both}
+.cap .esp{animation:guspira 2.8s ease-in-out infinite}
+.cap .e2{animation-delay:1.2s}}
+@keyframes pop{from{transform:rotate(-7deg) scale(.93)}}
+@keyframes salt{from{transform:rotate(-16deg) translateY(12px) scale(.78)}}
+@keyframes guspira{0%,100%{transform:scale(.7);opacity:.55}50%{transform:scale(1.1);opacity:1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><svg class="defs" aria-hidden="true"><defs><symbol id="broma" viewBox="0 0 120 120"><g fill="#fff" stroke="#fff" stroke-width="8" stroke-linejoin="round"><path d="M13 37c2-14 24-25 43-13-13-2-26 4-35 15-3 3-8 2-8-2zM107 37c-2-14-24-25-43-13 13-2 26 4 35 15 3 3 8 2 8-2z"/><circle cx="38" cy="56" r="22"/><circle cx="82" cy="56" r="22"/><path d="M60 50c-6 11-17 24-14 34 2 8 26 8 28 0 3-10-8-23-14-34z"/><path d="M60 91c-8-10-28-9-40 5 5 3 9 3 12 2 9 7 23 4 28-3 5 7 19 10 28 3 3 1 7 1 12-2-12-14-32-15-40-5z"/></g><path d="M13 37c2-14 24-25 43-13-13-2-26 4-35 15-3 3-8 2-8-2zM107 37c-2-14-24-25-43-13 13-2 26 4 35 15 3 3 8 2 8-2z" fill="#2a1a12"/><circle cx="38" cy="56" r="18.5" fill="#d9f1ff" stroke="#17121f" stroke-width="7"/><circle cx="82" cy="56" r="18.5" fill="#d9f1ff" stroke="#17121f" stroke-width="7"/><path d="M28.5 52q2.5-7.5 10-9.5M72.5 52q2.5-7.5 10-9.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><path d="M56 50q4-3 8 0" fill="none" stroke="#17121f" stroke-width="6" stroke-linecap="round"/><path d="M60 91c-8-10-28-9-40 5 5 3 9 3 12 2 9 7 23 4 28-3 5 7 19 10 28 3 3 1 7 1 12-2-12-14-32-15-40-5z" fill="#2a1a12"/><path d="M60 50c-6 11-17 24-14 34 2 8 26 8 28 0 3-10-8-23-14-34z" fill="#ffb07c"/><path d="M65 63c4 7 8 14 6 20" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".5"/></symbol><symbol id="esp" viewBox="-10 -10 20 20"><path d="M0-10C1.3-3 3-1.3 10 0 3 1.3 1.3 3 0 10-1.3 3-3 1.3-10 0-3-1.3-1.3-3 0-10z"/></symbol></defs></svg><div class="w"><header class="cap"><div class="bafarada"><span class="forma"></span><svg class="broma" aria-hidden="true"><use href="#broma"/></svg><svg class="esp e1" aria-hidden="true"><use href="#esp"/></svg><svg class="esp e2" aria-hidden="true"><use href="#esp"/></svg><h1>Mems</h1><p class="dia">dijous, 31 de desembre</p></div><p class="sub">El millor del 30 i el 31 de desembre de 2026 · mems i esport</p><nav class="dies" aria-label="Dies"><a class="on" aria-current="page" href="../" data-d="2026-12-31" aria-label="dijous, 31 de desembre"><small>dj</small><b>31</b></a><a href="../arxiu/2026-12-30.html" data-d="2026-12-30" aria-label="dimecres, 30 de desembre"><small>dc</small><b>30</b></a><a href="../arxiu/2026-12-29.html" data-d="2026-12-29" aria-label="dimarts, 29 de desembre"><small>dt</small><b>29</b></a><a href="../arxiu/2026-12-28.html" data-d="2026-12-28" aria-label="dilluns, 28 de desembre"><small>dl</small><b>28</b></a><a href="../arxiu/2026-12-22.html" data-d="2026-12-22" aria-label="dimarts, 22 de desembre"><small>dt</small><b>22</b></a><a href="../arxiu/2026-12-21.html" data-d="2026-12-21" aria-label="dilluns, 21 de desembre"><small>dl</small><b>21</b></a><a href="../arxiu/2026-12-20.html" data-d="2026-12-20" aria-label="diumenge, 20 de desembre"><small>dg</small><b>20</b></a><a href="../arxiu/2026-12-19.html" data-d="2026-12-19" aria-label="dissabte, 19 de desembre"><small>ds</small><b>19</b></a></nav></header><div class="barra"><div class="filtres" role="radiogroup" aria-label="Webs"><label class="tots"><input type="radio" name="f" value="" checked>Tots <i>40</i></label><label class="cr"><input type="radio" name="f" value="cr">Cuánta Razón <i>10</i></label><label class="cc"><input type="radio" name="f" value="cc">Cuánto Cabrón <i>10</i></label><label class="vef"><input type="radio" name="f" value="vef">Visto en las Redes <i>10</i></label><label class="mmd"><input type="radio" name="f" value="mmd">MemeDeportes <i>10</i></label></div></div><main class="g" id="mems"><a class="c cr" href="https://www.cuantarazon.com/1471494/en-mi-casa-eso-lo-hace-una-silla"><div class="im"><img src="https://statics.memondo.com/p/99/crs/2026/12/CR_1471494_2b786c195979432b9877f1c9cc1f4663_en_mi_casa_eso_lo_hace_una_silla.jpg" fetchpriority="high" alt=""></div><div class="peu"><span class="n u" title="Posició al top del dia">1</span><p class="f"><b>Cuánta Razón</b><i title="Vots">23</i></p><h2>En mi casa eso lo hace una silla</h2></div></a><a class="c cc" href="https://www.cuantocabron.com/otros/no-es-evidente-1"><div class="im"><img src="https://statics.memondo.com/p/99/ccs/2026/12/CC_2842549_5a94a47dfe624f00beff7993d1ac57fa_otros_no_es_evidente_1.jpg" alt=""></div><div class="peu"><span class="n u" title="Posició al top del dia">1</span><p class="f"><b>Cuánto Cabrón</b><i title="Vots">40</i></p><h2>¿No es evidente?</h2></div></a><a class="c vef" href="https://www.vistoenlasredes.com/twitter/nos-lo-hemos-cargado-todo-y-encima-le-dejamos-el-marron-a-la-ia-por-fernand35932695"><div class="im"><img src="https://statics.memondo.com/p/99/vefs/2026/12/VEF_1780209_742d2e46166447429a473cce25aa91fd_twitter_nos_lo_hemos_cargado_todo_y_encima_le_dejamos_el_marron_a_la_ia_por_fernand35932695.jpg" loading="lazy" decoding="async" alt=""></div><div class="peu"><span class="n u" title="Posició al top del dia">1</span><p class="f"><b>Visto en las Redes</b><i title="Vots">22</i></p><h2>Nos lo hemos cargado todo y encima le dejamos el marrón a la IA, por @Fernand35932695</h2></div></a><a class="c mmd" href="https://www.memedeportes.com/futbol/si-los-rumores-son-ciertos-1"><div class="im"><img src="https://statics.memondo.com/p/s99/mmds/2026/12/MMD_1251127_8fb64f08a4bb46bfaf7bfee6077b24a8_futbol_si_los_rumores_son_ciertos_1.jpg" loading="lazy" decoding="async" alt=""></div><div class="peu"><span class="n u" title="Posició al top del dia">1</span><p class="f"><b>MemeDeportes</b><i title="Vots">34</i></p><h2>Si los rumores son ciertos...</h2></div></a><a class="c cr" href="https://www.cuantarazon.com/1471637/con-lo-bien-que-iba-el-plan-de-pensiones"><div class="im"><img src="https://statics.memondo.com/p/99/crs/2026/12/CR_1471637_2c33c0f33f044bc39c30831884f18f1e_con_lo_bien_que_iba_el_plan_de_pensiones.jpg" loading="lazy" decoding="async" alt=""></div><div class="peu"><span class="n" title="Posició al top del dia">2</span><p class="f"><b>Cuánta Razón</b><i title="Vots">19</i></p><h2>Con lo bien que iba el plan de pensiones</h2></div></a><a class="c cc" href="https://www.cuantocabron.com/otros/google-sabe-mucho-pero-no-tanto"><div class="im"><img src="https://statics.memondo.com/p/99/ccs/2026/12/CC_2842550_4efa51d6029e4b6e978ce922efcbe42f_otros_google_sabe_mucho_pero_no_tanto.jpg" loading="lazy" decoding="async" alt=""></div><div class="peu"><span class="n" title="Posició al top del dia">2</span><p class="f"><b>Cuánto Cabrón</b><i title="Vots">33</i></p><h2>Google sabe mucho, pero no tanto</h2></div></a><a class="c vef" href="https://www.vistoenlasredes.com/twitter/hoy-he-tenido-mas-conversaciones-con-el-auto-respondedor-que-con-personas-y-todos-estan-ya-en-la-playa-por-epifania2030"><div class="im"><img src="https://statics.memondo.com/p/99/vefs/2026/12/VEF_1780670_684198f43d544d5d9bcf47c5a5cd22fc_twitter_hoy_he_tenido_mas_conversaciones_con_el_auto_respondedor_que_con_personas_y_todos_estan_ya_en_la_playa_por_epifania2030.jpg" loading="lazy" decoding="async" alt=""></div><div class="peu"><span class="n" title="Posició al top del dia">2</span><p class="f"><b>Visto en las Redes</b><i title="Vots">18</i></p><h2>Hoy he tenido más conversaciones con el auto-respondedor que con personas, y todos están ya en la playa, por @Epifania2030</h2></div></a><a class="c mmd" href="https://www.memedeportes.com/futbol/creo-que-a-mikel-se-le-olvida-algo"><div class="im"><img src="https://statics.memondo.com/p/99/mmds/2026/12/MMD_1251116_1ad198bcffe4467eaffa873f9b1b0227_futbol_creo_que_a_mikel_se_le_olvida_algo.jpg" loading="lazy" decoding="async" alt=""></div><div class="peu"><span class="n" title="Posició al top del dia">2</span><p class="f"><b>MemeDeportes</b><i title="Vots">27</i></p><h2>Creo que a Mikel se le olvida algo...</h2></div></a><a class="c cr" href="https://www.cuantarazon.com/1471873/a-un-punto-y-coma-de-ser-millonario"><div class="im"><img src="https://statics.memondo.com/p/99/crs/2026/12/CR_1471873_fb730802f89b4e3db8524021cba97d22_a_un_punto_y_coma_de_ser_millonario.jpg" loading="lazy" decoding="async" alt=""></div><div class="peu"><span class="n" title="Posició al top del dia">3</span><p class="f"><b>Cuánta Razón</b><i title="Vots">12</i></p><h2>A un punto y coma de ser millonario</h2></div></a><a class="c cc" href="https://www.cuantocabron.com/otros/la-silla-cumple-su-funcion"><div class="im"><img src="https://statics.memondo.com/p/99/ccs/2026/12/CC_2842539_a212bf650aab427993160fa85da0baff_otros_la_silla_cumple_su_funcion.jpg" loading="lazy" decoding="async" alt=""></div><div class="peu"><span class="n" title="Posició al top del dia">3</span><p class="f"><b>Cuánto Cabrón</b><i title="Vots">30</i></p><h2>La silla cumple su función</h2></div></a><a class="c vef" href="https://www.vistoenlasredes.com/twitter/digestion-de-alto-riesgo-por-ymuchosmemes"><div class="im"><img src="https://statics.memondo.com/p/99/vefs/2026/12/VEF_1779999_d9d2ebb2226a4531ab9fc5a7403789ef_twitter_digestion_de_alto_riesgo_por_ymuchosmemes.jpg" loading="lazy" decoding="async" alt=""></div><div class="peu"><span class="n" title="Posició al top del dia">3</span><p class="f"><b>Visto en las Redes</b><i title="Vots">17</i></p><h2>Digestión de alto riesgo, por @ymuchosmemes</h2></div></a><a class="c mmd" href="https://www.memedeportes.com/futbol/foden-viendo-a-donnarumma-en-el-banquillo"><div class="im"><img src="https://statics.memondo.com/p/s99/mmds/2026/12/MMD_1251124_630eb3d70fed40b9ab4ce5a5f9bf2c7f_futbol_foden_viendo_a_donnarumma_en_el_banquillo.jpg" loading="lazy" decoding="async" alt=""></div><div class="peu"><span class="n" title="Posició al top del dia">3</span><p class="f"><b>MemeDeportes</b><i title="Vots">26</i></p><h2>Foden viendo a Donnarumma en el banquillo</h2></div></a><a class="c cr" href="https://www.cuantarazon.com/1471546/dumbledore-ya-compra-marca-blanca"><div class="im"><img src="https://statics.memondo.com/p/99/crs/2026/12/CR_1471546_1dc28ae7c3494b25a697f7394e994b55_dumbledore_ya_compra_marca_blanca.jpg" loading="lazy" decoding="async" alt=""></div><div class="peu"><span class="n" title="Posició al top del dia">4</span><p class="f"><b>Cuánta Razón</b><i title="Vots">11</i></p><h2>Dumbledore ya compra marca blanca</h2></div></a><a class="c cc" href="https://www.cuantocabron.com/meme_otros/recuerdos-de-la-infancia-4"><div class="im"><img src="https://statics.memondo.com/p/99/ccs/2026/12/CC_2842558_2fb683c479bf40eaa0ecbf56b30d65ea_meme_otros_recuerdos_de_la_infancia_4.jpg" loading="lazy" decoding="async" alt=""></div><div class="peu"><span class="n" title="Posició al top del dia">4</span><p class="f"><b>Cuánto Cabrón</b><i title="Vots">29</i></p><h2>Recuerdos de la infancia</h2></div></a><a class="c vef" href="https://www.vistoenlasredes.com/twitter/el-chollo-laboral-del-ano-por-maariaprv"><div class="im"><img src="https://statics.memondo.com/p/99/vefs/2026/12/VEF_1780001_5f7e400248b5430082063c468f40a010_twitter_el_chollo_laboral_del_ano_por_maariaprv.jpg" loading="lazy" decoding="async" alt=""></div><div class="peu"><span class="n" title="Posició al top del dia">4</span><p class="f"><b>Visto en las Redes</b><i title="Vots">16</i></p><h2>El chollo laboral del año, por @maariaprv</h2></div></a><a class="c mmd" href="https://www.memedeportes.com/futbol/atragantarte-contra-el-nottingham-no-es-de-equipo-serio"><div class="im"><img src="https://statics.memondo.com/p/s99/mmds/2026/12/MMD_1251111_56aa2632418047088c8e617246324037_futbol_atragantarte_contra_el_nottingham_no_es_de_equipo_serio.jpg" loading="lazy" decoding="async" alt=""></div><div class="peu"><span class="n" title="Posició al top del dia">4</span><p class="f"><b>MemeDeportes</b><i title="Vots">22</i></p><h2>Atragantarte contra el Nottingham no es de equipo serio</h2></div></a><a class="c cr" href="https://www.cuantarazon.com/1472161/el-2-de-enero-vuelvo-a-ser-pobre"><div class="im"><img src="https://statics.memondo.com/p/99/crs/2026/12/CR_1472161_365f9b0826804e0cba73f19406932faa_el_2_de_enero_vuelvo_a_ser_pobre.jpg" loading="lazy" decoding="async" alt=""></div><div class="peu"><span class="n" title="Posició al top del dia">5</span><p class="f"><b>Cuánta Razón</b><i title="Vots">9</i></p><h2>El 2 de enero vuelvo a ser pobre</h2></div></a><a class="c cc" href="https://www.cuantocabron.com/meme_otros/merece-el-esfuerzo"><div class="im"><img src="https://statics.memondo.com/p/99/ccs/2026/12/CC_2842572_85177a06035f47c3b5fa8b75e3708514_meme_otros_merece_el_esfuerzo.jpg" loading="lazy" decoding="async" alt=""></div><div class="peu"><span class="n" title="Posició al top del dia">5</span><p class="f"><b>Cuánto Cabrón</b><i title="Vots">26</i></p><h2>Merece el esfuerzo</h2></div></a><a class="c vef" href="https://www.vistoenlasredes.com/twitter/que-si-que-has-ido-al-gym-pero-yo-he-estado-en-kandahar-asi-que-callate-y-pasame-el-agua-por-carlosjg"><div class="im"><img src="https://statics.memondo.com/p/99/vefs/2026/12/VEF_1780245_f616a18fcbe54e2aba2b1002f8924e0d_twitter_que_si_que_has_ido_al_gym_pero_yo_he_estado_en_kandahar_asi_que_callate_y_pasame_el_agua_por_carlosjg.jpg" loading="lazy" decoding="async" alt=""></div><div class="peu"><span class="n" title="Posició al top del dia">5</span><p class="f"><b>Visto en las Redes</b><i title="Vots">15</i></p><h2>Que sí, que has ido al gym, pero yo he estado en Kandahar, así que cállate y pásame el agua, por @CarlosJG</h2></div></a><a class="c mmd" href="https://www.memedeportes.com/futbol/la-cara-que-se-le-quedaba"><div class="im"><img src="https://statics.memondo.com/p/s99/mmds/2026/12/MMD_1251115_89c5ef8169884eb7bcb71343cc5aa95a_futbol_la_cara_que_se_le_quedaba.jpg" loading="lazy" decoding="async" alt=""></div><div class="peu"><span class="n" title="Posició al top del dia">5</span><p class="f"><b>MemeDeportes</b><i title="Vots">21</i></p><h2>La cara que se le quedaba</h2></div></a><a class="c cr" href="https://www.cuantarazon.com/1471647/con-esta-no-vale-la-zapatilla-se-negocia"><div class="im"><img src="https://statics.memondo.com/p/99/crs/2026/12/CR_1471647_f35569466c224069b39e9fd3f571143d_con_esta_no_vale_la_zapatilla_se_negocia.jpg" loading="lazy" decoding="async" alt=""></div><div class="peu"><span class="n" title="Posició al top del dia">6</span><p class="f"><b>Cuánta Razón</b><i title="Vots">7</i></p><h2>Con esta no vale la zapatilla, se negocia</h2></div></a><a class="c cc" href="https://www.cuantocabron.com/otros/toca-aguantar"><div class="im"><img src="https://statics.memondo.com/p/99/ccs/2026/12/CC_2842544_3151e4fe80fe4bc89d6cbcc6b4f2d822_otros_toca_aguantar.jpg" loading="lazy" decoding="async" alt=""></div><div class="peu"><span class="n" title="Posició al top del dia">6</span><p class="f"><b>Cuánto Cabrón</b><i title="Vots">25</i></p><h2>Toca aguantar</h2></div></a><a class="c vef" href="https://www.vistoenlasredes.com/twitter/por-fin-piensan-en-los-que-trasnochan-por-santiliebanar"><div class="im"><img src="https://statics.memondo.com/p/99/vefs/2026/12/VEF_1779890_6834061726874570b882bb5b8583d295_twitter_por_fin_piensan_en_los_que_trasnochan_por_santiliebanar.jpg" loading="lazy" decoding="async" alt=""></div><div class="peu"><span class="n" title="Posició al top del dia">6</span><p class="f"><b>Visto en las Redes</b><i title="Vots">14</i></p><h2>Por fin piensan en los que trasnochan, por @SantiLiebanaR</h2></div></a><a class="c mmd" href="https://www.memedeportes.com/futbol/tiene-mas-credibilidad-un-dubai-dor"><div class="im"><img src="https://statics.memondo.com/p/99/mmds/2026/12/MMD_1251106_2c178af9ecc24ce083aae6e60aa8f745_futbol_tiene_mas_credibilidad_un_dubai_dor.jpg" loading="lazy" decoding="async" alt=""></div><div class="peu"><span class="n" title="Posició al top del dia">6</span><p class="f"><b>MemeDeportes</b><i title="Vots">21</i></p><h2>Tiene más credibilidad un Dubai D&#x27;or...</h2></div></a><a class="c cr" href="https://www.cuantarazon.com/1471641/el-del-dibujo-sabe-lo-que-hizo"><div class="im"><img src="https://statics.memondo.com/p/99/crs/2026/12/CR_1471641_c0367f164428476db5c54f34b7edee50_el_del_dibujo_sabe_lo_que_hizo.jpg" loading="lazy" decoding="async" alt=""></div><div class="peu"><span class="n" title="Posició al top del dia">7</span><p class="f"><b>Cuánta Razón</b><i title="Vots">6</i></p><h2>El del dibujo sabe lo que hizo</h2></div></a><a class="c cc" href="https://www.cuantocabron.com/meme_otros/mi-mujer-es-muy-insensible"><div class="im"><img src="https://statics.memondo.com/p/99/ccs/2026/12/CC_2842617_e1138976c8ca4bada747091abf331b4c_meme_otros_mi_mujer_es_muy_insensible.jpg" loading="lazy" decoding="async" alt=""></div><div class="peu"><span class="n" title="Posició al top del dia">7</span><p class="f"><b>Cuánto Cabrón</b><i title="Vots">24</i></p><h2>Mi mujer es muy insensible</h2></div></a><a class="c vef" href="https://www.vistoenlasredes.com/twitter/la-ilusion-venia-sin-bateria-por-supermanumolina"><div class="im"><img src="https://statics.memondo.com/p/99/vefs/2026/12/VEF_1779861_0e351183c4b84447ba4b353d6606d980_twitter_la_ilusion_venia_sin_bateria_por_supermanumolina.jpg" loading="lazy" decoding="async" alt=""></div><div class="peu"><span class="n" title="Posició al top del dia">7</span><p class="f"><b>Visto en las Redes</b><i title="Vots">14</i></p><h2>La ilusión venía sin batería, por @SuperManuMolina</h2></div></a><a class="c mmd" href="https://www.memedeportes.com/futbol/gente-que-se-gana-cada-centavo-de-sueldo"><div class="im"><img src="https://statics.memondo.com/p/s99/mmds/2026/12/MMD_1251135_ad012cf7ebd8410cbfed393f716c31a1_futbol_gente_que_se_gana_cada_centavo_de_sueldo.jpg" loading="lazy" decoding="async" alt=""></div><div class="peu"><span class="n" title="Posició al top del dia">7</span><p class="f"><b>MemeDeportes</b><i title="Vots">21</i></p><h2>Gente que se gana cada centavo de sueldo</h2></div></a><a class="c cr" href="https://www.cuantarazon.com/1471509/lo-proximo-sera-laquoel-pc-de-microsoftraquo"><div class="im"><img src="https://statics.memondo.com/p/99/crs/2026/12/CR_1471509_e142d3d2e27c46f78baa295d61a522c5_lo_proximo_sera_laquoel_pc_de_microsoftraquo.jpg" loading="lazy" decoding="async" alt=""></div><div class="peu"><span class="n" title="Posició al top del dia">8</span><p class="f"><b>Cuánta Razón</b><i title="Vots">6</i></p><h2>Lo próximo será «el PC de Microsoft»</h2></div></a><a class="c cc" href="https://www.cuantocabron.com/meme_otros/puede-que-no-haya-sido-tan-malo"><div class="im"><img src="https://statics.memondo.com/p/99/ccs/2026/12/CC_2842576_0d28895b07b646fc97d830fe683d859d_meme_otros_puede_que_no_haya_sido_tan_malo.jpg" loading="lazy" decoding="async" alt=""></div><div class="peu"><span class="n" title="Posició al top del dia">8</span><p class="f"><b>Cuánto Cabrón</b><i title="Vots">23</i></p><h2>Puede que no haya sido tan malo</h2></div></a><a class="c vef" href="https://www.vistoenlasredes.com/twitter/chismes-con-bibliografia-por-soydanilodiaz"><div class="im"><img src="https://statics.memondo.com/p/99/vefs/2026/12/VEF_1779841_411da8d97d2848d9bdb9373a0e909ca6_twitter_chismes_con_bibliografia_por_soydanilodiaz.jpg" loading="lazy" decoding="async" alt=""></div><div class="peu"><span class="n" title="Posició al top del dia">8</span><p class="f"><b>Visto en las Redes</b><i title="Vots">14</i></p><h2>Chismes con bibliografía, por @SoyDaniloDiaz</h2></div></a><a class="c mmd" href="https://www.memedeportes.com/futbol/el-city-tiene-a-los-enemigos-en-casa"><div class="im"><img src="https://statics.memondo.com/p/99/mmds/2026/12/MMD_1251118_e28654f405bc40a39f9383668ea8680d_futbol_el_city_tiene_a_los_enemigos_en_casa.jpg" loading="lazy" decoding="async" alt=""></div><div class="peu"><span class="n" title="Posició al top del dia">8</span><p class="f"><b>MemeDeportes</b><i title="Vots">20</i></p><h2>El City tiene a los enemigos en casa</h2></div></a><a class="c cr" href="https://www.cuantarazon.com/1471865/press-de-banca-sentadilla-y-bloquear-en-instagram"><div class="im"><img src="https://statics.memondo.com/p/99/crs/2026/12/CR_1471865_578303bb41894d7fb63f848965e4dd15_press_de_banca_sentadilla_y_bloquear_en_instagram.jpg" loading="lazy" decoding="async" alt=""></div><div class="peu"><span class="n" title="Posició al top del dia">9</span><p class="f"><b>Cuánta Razón</b><i title="Vots">5</i></p><h2>Press de banca, sentadilla y bloquear en Instagram</h2></div></a><a class="c cc" href="https://www.cuantocabron.com/meme_otros/no-esperaba-este-reencuentro"><div class="im"><img src="https://statics.memondo.com/p/99/ccs/2026/12/CC_2842628_e2be6edc312741268d369556e2996356_meme_otros_no_esperaba_este_reencuentro.jpg" loading="lazy" decoding="async" alt=""></div><div class="peu"><span class="n" title="Posició al top del dia">9</span><p class="f"><b>Cuánto Cabrón</b><i title="Vots">23</i></p><h2>No esperaba este reencuentro</h2></div></a><a class="c vef" href="https://www.vistoenlasredes.com/twitter/requisitos-ganas-de-trabajar-sueldo-tambien-ganas-de-trabajar-por-jcarlos2001"><div class="im"><img src="https://statics.memondo.com/p/99/vefs/2026/12/VEF_1780160_7c1c7c70daf5458c9db9558bafed211e_twitter_requisitos_ganas_de_trabajar_sueldo_tambien_ganas_de_trabajar_por_jcarlos2001.jpg" loading="lazy" decoding="async" alt=""></div><div class="peu"><span class="n" title="Posició al top del dia">9</span><p class="f"><b>Visto en las Redes</b><i title="Vots">14</i></p><h2>Requisitos: ganas de trabajar. Sueldo: también ganas de trabajar, por @jcarlos2001</h2></div></a><a class="c mmd" href="https://www.memedeportes.com/futbol/si-lautaro-es-feliz-pensando-eso"><div class="im"><img src="https://statics.memondo.com/p/99/mmds/2026/12/MMD_1251128_328c9bed285148359a5afda47f14201a_futbol_si_lautaro_es_feliz_pensando_eso.jpg" loading="lazy" decoding="async" alt=""></div><div class="peu"><span class="n" title="Posició al top del dia">9</span><p class="f"><b>MemeDeportes</b><i title="Vots">20</i></p><h2>Si Lautaro es feliz pensando eso...</h2></div></a><a class="c cr" href="https://www.cuantarazon.com/1471612/yo-al-entrar-por-primera-vez-a-un-juego-y-mis-amigos-ya-con-sus-skins-guapisimas"><div class="im"><img src="https://statics.memondo.com/p/99/crs/2026/12/CR_1471612_fdf8bd4ff33e4e3da72c6e6f2e4aad9a_yo_al_entrar_por_primera_vez_a_un_juego_y_mis_amigos_ya_con_sus_skins_guapisimas.jpg" loading="lazy" decoding="async" alt=""></div><div class="peu"><span class="n" title="Posició al top del dia">10</span><p class="f"><b>Cuánta Razón</b><i title="Vots">3</i></p><h2>Yo, al entrar por primera vez a un juego, y mis amigos ya con sus skins guapísimas</h2></div></a><a class="c cc" href="https://www.cuantocabron.com/otros/la-tonteria-del-dia-365"><div class="im"><img src="https://statics.memondo.com/p/99/ccs/2026/12/CC_2842316_5d8a20f2e76649459f9e328c02324bde_otros_la_tonteria_del_dia_365.jpg" loading="lazy" decoding="async" alt=""></div><div class="peu"><span class="n" title="Posició al top del dia">10</span><p class="f"><b>Cuánto Cabrón</b><i title="Vots">22</i></p><h2>La tontería del día</h2></div></a><a class="c vef" href="https://www.vistoenlasredes.com/twitter/la-baraja-citada-como-testigo-por-raspatuit"><div class="im"><img src="https://statics.memondo.com/p/99/vefs/2026/12/VEF_1780402_33bb26fac6394109b556a31b08763e34_twitter_la_baraja_citada_como_testigo_por_raspatuit.jpg" loading="lazy" decoding="async" alt=""></div><div class="peu"><span class="n" title="Posició al top del dia">10</span><p class="f"><b>Visto en las Redes</b><i title="Vots">13</i></p><h2>Lo de la suegra me da igual, lo que quiero saber es si la poli me pilla, por @Raspatuit</h2></div></a><a class="c mmd" href="https://www.memedeportes.com/futbol/visto-en-el-mundial-de-dardos-gente-con-mucha-cultura"><div class="im"><img src="https://statics.memondo.com/p/99/mmds/2026/12/MMD_1251104_308cf776159246b195b157122d8d298e_futbol_visto_en_el_mundial_de_dardos_gente_con_mucha_cultura.jpg" loading="lazy" decoding="async" alt=""></div><div class="peu"><span class="n" title="Posició al top del dia">10</span><p class="f"><b>MemeDeportes</b><i title="Vots">19</i></p><h2>Visto en el mundial de dardos. Gente con mucha cultura.</h2></div></a></main><section class="fi"><div class="fi-c"><svg aria-hidden="true"><use href="#broma"/></svg><div><p class="fi-t">Ja els has vist tots</p><p class="fi-s">Cada matí a les 6 n'arriben de nous.</p></div></div><nav class="salt" aria-label="Altres dies"><a class="bt pr" href="../arxiu/2026-12-30.html">&larr; Dimecres 30</a></nav></section><footer>Fonts: <a href="https://www.cuantarazon.com/top/dia">Cuánta Razón</a> · <a href="https://www.cuantocabron.com/top/dia">Cuánto Cabrón</a> · <a href="https://www.vistoenlasredes.com/top/dia">Visto en las Redes</a> · <a href="https://www.memedeportes.com/top/dia">MemeDeportes</a><br>Rànquings «top del dia» de cada web, sense els mems que ja van sortir els dies anteriors. Es genera automàticament cada dia a les 06:00. Actualitzat: 31/12/2026.</footer></div><button class="amunt" type="button" aria-label="Torna a dalt" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><script>
+(function(){
+var D=document,R=D.documentElement;
+function iso(t){return t.getFullYear()+'-'+('0'+(t.getMonth()+1)).slice(-2)+'-'+('0'+t.getDate()).slice(-2)}
+var ara=new Date(),nom={};
+nom[iso(ara)]='avui';
+nom[iso(new Date(ara.getFullYear(),ara.getMonth(),ara.getDate()-1))]='ahir';
+[].forEach.call(D.querySelectorAll('.dies a'),function(a){
+var k=nom[a.getAttribute('data-d')],s=a.querySelector('small');if(k&&s)s.textContent=k});
+var on=D.querySelector('.dies .on');
+if(on)on.parentNode.scrollLeft=Math.max(0,on.offsetLeft-on.parentNode.clientWidth/2+on.offsetWidth/2);
+var cap=D.querySelector('.cap');
+if(cap&&'IntersectionObserver' in window)new IntersectionObserver(function(en){
+R.classList.toggle('avall',!en[0].isIntersecting)}).observe(cap);
+var suau=!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
+var am=D.querySelector('.amunt');
+if(am){am.hidden=false;am.addEventListener('click',function(){
+window.scrollTo({top:0,behavior:suau?'smooth':'auto'})})}
+D.addEventListener('change',function(e){
+if(e.target.name!=='f')return;
+var g=D.getElementById('mems'),b=D.querySelector('.barra');
+var y=g.getBoundingClientRect().top-(b?b.offsetHeight:0)-6;
+if(y<0)window.scrollBy(0,y)});
+})();
+</script></body></html>
